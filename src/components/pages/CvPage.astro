@@ -1,0 +1,314 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../Icon.astro';
+import { CV } from '../../data/cv';
+import {
+  SITE,
+  altPath,
+  langPath,
+  projectPath,
+  type Lang,
+} from '../../data/site';
+import type { LocalizedProject } from '../../lib/content';
+
+interface Props {
+  lang: Lang;
+  projects: LocalizedProject[];
+}
+
+const { lang, projects } = Astro.props;
+const isZh = lang === 'zh';
+const cv = CV[lang];
+
+const c = isZh
+  ? {
+      pageTitle: '简历 — 可海辰 · 研究笔记',
+      kicker: 'CURRICULUM VITAE / 简历',
+      title: '简历',
+      lead: '一份持续更新的记录：教育、科研训练、荣誉与方法。',
+      downloadLabel: '下载 PDF',
+      zhPdf: '中文 PDF',
+      enPdf: 'English PDF',
+      updated: '更新于',
+      profile: '简介',
+      researchInterest: '研究兴趣',
+      sections: {
+        education: { en: 'Education', zh: '教育' },
+        next: { en: 'Next', zh: '下一步' },
+        research: { en: 'Research', zh: '科研' },
+        honors: { en: 'Honors & Service', zh: '荣誉与服务' },
+        methods: { en: 'Methods & Tools', zh: '方法与工具' },
+      },
+      gpa: 'GPA',
+      rank: '专业排名',
+      english: '英语',
+      coursework: '主修课程',
+      advisor: '未来导师',
+      research: '研究方向',
+      status: '状态',
+      role: '角色',
+      context: '项目',
+      readProject: '项目详情',
+      updatedShort: '更新于',
+    }
+  : {
+      pageTitle: 'CV — Haichen Ke · Research Notebook',
+      kicker: 'CURRICULUM VITAE',
+      title: 'CV',
+      lead: 'A record in progress: education, research training, honors, and methods.',
+      downloadLabel: 'Download PDF',
+      zhPdf: 'Chinese PDF',
+      enPdf: 'English PDF',
+      updated: 'Updated',
+      profile: 'Profile',
+      researchInterest: 'Research interest',
+      sections: {
+        education: { en: 'Education', zh: '' },
+        next: { en: 'Next', zh: '' },
+        research: { en: 'Research', zh: '' },
+        honors: { en: 'Honors & Service', zh: '' },
+        methods: { en: 'Methods & Tools', zh: '' },
+      },
+      gpa: 'GPA',
+      rank: 'Rank',
+      english: 'English',
+      coursework: 'Selected coursework',
+      advisor: 'Future advisor',
+      research: 'Research interest',
+      status: 'Status',
+      role: 'Role',
+      context: 'Context',
+      readProject: 'Project page',
+      updatedShort: 'Updated',
+    };
+---
+
+<BaseLayout
+  lang={lang}
+  title={c.pageTitle}
+  altHref={altPath(lang, 'cv')}
+  section="cv"
+  bodyClass="cv-page"
+>
+  <div class="page-cv">
+    <header class="page-head cv-head">
+      <div class="container cv-head__inner">
+        <div data-reveal>
+          <p class="eyebrow">{c.kicker}</p>
+          <h1 class="page-title">{c.title}</h1>
+          <p class="page-lead">{c.lead}</p>
+        </div>
+        <div class="cv-downloads" data-reveal>
+          <p class="eyebrow">{c.downloadLabel}</p>
+          <div class="cv-downloads__buttons">
+            {
+              isZh ? (
+                <>
+                  <a class="btn btn--primary" href={SITE.cv.zh} download>
+                    {c.zhPdf}
+                    <Icon name="download" size={18} />
+                  </a>
+                  <a class="btn btn--ghost" href={SITE.cv.en} download>
+                    {c.enPdf}
+                    <Icon name="download" size={18} />
+                  </a>
+                </>
+              ) : (
+                <>
+                  <a class="btn btn--primary" href={SITE.cv.en} download>
+                    {c.enPdf}
+                    <Icon name="download" size={18} />
+                  </a>
+                  <a class="btn btn--ghost" href={SITE.cv.zh} download>
+                    {c.zhPdf}
+                    <Icon name="download" size={18} />
+                  </a>
+                </>
+              )
+            }
+          </div>
+          <p class="cv-downloads__meta mono">{c.updated} {cv.lastUpdated}</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="container cv-sheet-wrap">
+      <article class="cv-sheet" data-reveal>
+        <header class="cv-sheet__head">
+          <div>
+            <p class="cv-sheet__name">
+              {cv.name}
+              <span class="cv-sheet__name-alt" lang={isZh ? 'en' : 'zh-CN'}>
+                {isZh ? 'Haichen Ke' : '可海辰'}
+              </span>
+            </p>
+            <p class="cv-sheet__role">{cv.role}</p>
+          </div>
+          <div class="cv-sheet__contact">
+            <a href={`mailto:${cv.email}`}>{cv.email}</a>
+            <span class="mono">{c.updatedShort} {cv.lastUpdated}</span>
+          </div>
+        </header>
+
+        <div class="cv-profile">
+          <p class="cv-kicker mono">{c.profile}</p>
+          <p class="cv-profile__text">{cv.profile}</p>
+          <p class="cv-profile__interest">
+            <span class="cv-mini mono">{c.researchInterest}</span>
+            {cv.researchInterest}
+          </p>
+        </div>
+
+        <section class="cv-block">
+          <div class="cv-block__label">
+            <p class="mono">01</p>
+            <h2>{c.sections.education.en}</h2>
+            {c.sections.education.zh && <p lang="zh-CN">{c.sections.education.zh}</p>}
+          </div>
+          <div class="cv-block__body">
+            <div class="cv-entry">
+              <div class="cv-entry__head">
+                <h3>{cv.education.institution}</h3>
+                <span class="mono">{cv.education.period}</span>
+              </div>
+              <p class="cv-entry__sub">{cv.education.program}</p>
+              <dl class="cv-facts">
+                <div>
+                  <dt class="mono">{c.gpa}</dt>
+                  <dd>{cv.education.gpa}</dd>
+                </div>
+                <div>
+                  <dt class="mono">{c.rank}</dt>
+                  <dd>{cv.education.rank}</dd>
+                </div>
+                <div>
+                  <dt class="mono">{c.english}</dt>
+                  <dd>{cv.education.english}</dd>
+                </div>
+              </dl>
+              <p class="cv-subhead mono">{c.coursework}</p>
+              <ul class="coursework">
+                {
+                  cv.education.coursework.map((course) => (
+                    <li>
+                      <span>{course.name}</span>
+                      <span class="mono">{course.score}</span>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="cv-block">
+          <div class="cv-block__label">
+            <p class="mono">02</p>
+            <h2>{c.sections.next.en}</h2>
+            {c.sections.next.zh && <p lang="zh-CN">{c.sections.next.zh}</p>}
+          </div>
+          <div class="cv-block__body">
+            <div class="cv-next">
+              <div class="cv-entry__head">
+                <h3>{cv.next.institution}</h3>
+                <span class="mono">{cv.next.period}</span>
+              </div>
+              <p class="cv-entry__sub">{cv.next.program}</p>
+              <dl class="cv-facts">
+                <div>
+                  <dt class="mono">{c.advisor}</dt>
+                  <dd>{cv.next.advisor}</dd>
+                </div>
+                <div>
+                  <dt class="mono">{c.research}</dt>
+                  <dd>{cv.next.research}</dd>
+                </div>
+                <div>
+                  <dt class="mono">{c.status}</dt>
+                  <dd>{cv.next.status}</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <section class="cv-block">
+          <div class="cv-block__label">
+            <p class="mono">03</p>
+            <h2>{c.sections.research.en}</h2>
+            {c.sections.research.zh && <p lang="zh-CN">{c.sections.research.zh}</p>}
+          </div>
+          <div class="cv-block__body cv-research">
+            {
+              projects.map((project) => (
+                <div class="cv-research__item">
+                  <div class="cv-entry__head">
+                    <h3>{project.entry.data.title}</h3>
+                    <span class="mono">{project.entry.data.period}</span>
+                  </div>
+                  <p class="cv-research__meta">
+                    {project.entry.data.role} · {project.entry.data.context} · {project.entry.data.status}
+                  </p>
+                  <p class="cv-research__summary">{project.entry.data.summary}</p>
+                  <a class="cv-research__link screen-only" href={projectPath(lang, project.slug)}>
+                    {c.readProject}
+                    <Icon name="arrow-right" size={16} />
+                  </a>
+                </div>
+              ))
+            }
+          </div>
+        </section>
+
+        <section class="cv-block">
+          <div class="cv-block__label">
+            <p class="mono">04</p>
+            <h2>{c.sections.honors.en}</h2>
+            {c.sections.honors.zh && <p lang="zh-CN">{c.sections.honors.zh}</p>}
+          </div>
+          <div class="cv-block__body">
+            <div class="cv-honors">
+              {
+                cv.honors.map((honor) => (
+                  <div class="cv-honor">
+                    <span class="mono">{honor.period}</span>
+                    <ul>
+                      {honor.items.map((item) => <li>{item}</li>)}
+                    </ul>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        </section>
+
+        <section class="cv-block">
+          <div class="cv-block__label">
+            <p class="mono">05</p>
+            <h2>{c.sections.methods.en}</h2>
+            {c.sections.methods.zh && <p lang="zh-CN">{c.sections.methods.zh}</p>}
+          </div>
+          <div class="cv-block__body">
+            <div class="cv-skills">
+              {
+                cv.skills.map((group) => (
+                  <div class="cv-skill-group">
+                    <p class="cv-skill-group__label mono">{group.label}</p>
+                    <ul class="tag-list">
+                      {group.items.map((item) => <li>{item}</li>)}
+                    </ul>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        </section>
+
+        <footer class="cv-sheet__foot">
+          <span>{cv.name} · {cv.email}</span>
+          <span class="mono">{c.updatedShort} {cv.lastUpdated}</span>
+        </footer>
+      </article>
+    </div>
+  </div>
+</BaseLayout>

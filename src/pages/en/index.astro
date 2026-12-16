@@ -1,0 +1,9 @@
+---
+import HomePage from '../../components/pages/HomePage.astro';
+import { getNotes, getProjects } from '../../lib/content';
+
+const projects = await getProjects('en');
+const notes = await getNotes('en');
+---
+
+<HomePage lang="en" projects={projects} latestNote={notes[0]} />

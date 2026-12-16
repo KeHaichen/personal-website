@@ -1,0 +1,12 @@
+---
+import ProjectDetail from '../../components/pages/ProjectDetail.astro';
+import { getProjectPaths } from '../../lib/content';
+
+export async function getStaticPaths() {
+  return getProjectPaths('zh');
+}
+
+const { project, nextProject } = Astro.props;
+---
+
+<ProjectDetail lang="zh" project={project} nextProject={nextProject} />

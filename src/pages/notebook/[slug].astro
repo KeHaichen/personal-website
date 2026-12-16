@@ -1,0 +1,12 @@
+---
+import NoteDetail from '../../components/pages/NoteDetail.astro';
+import { getNotePaths } from '../../lib/content';
+
+export async function getStaticPaths() {
+  return getNotePaths('zh');
+}
+
+const { note } = Astro.props;
+---
+
+<NoteDetail lang="zh" note={note} />

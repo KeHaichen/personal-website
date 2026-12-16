@@ -1,0 +1,8 @@
+---
+import NotebookPage from '../../components/pages/NotebookPage.astro';
+import { getNotes } from '../../lib/content';
+
+const notes = await getNotes('zh');
+---
+
+<NotebookPage lang="zh" notes={notes} />

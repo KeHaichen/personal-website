@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../Icon.astro';
+import { SITE, langPath } from '../../data/site';
+---
+
+<BaseLayout
+  lang="zh"
+  title={`404 — ${SITE.title.zh}`}
+  description="这一页不在研究笔记里。 / This page is not in the notebook."
+  altHref="/en/"
+  noindex
+>
+  <section class="section not-found">
+    <div class="container not-found__inner">
+      <div class="not-found__figure" aria-hidden="true">
+        <span class="not-found__code">404</span>
+        <svg viewBox="0 0 240 70" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M 12 38 C 46 18, 68 58, 102 38 S 160 18, 192 38 S 220 50, 232 40" />
+          <circle cx="62" cy="38" r="12" fill="#DDE5D8" stroke="#1E4A3C" stroke-width="1.6" />
+          <circle cx="120" cy="38" r="12" fill="#DDE5D8" stroke="#1E4A3C" stroke-width="1.6" />
+          <circle cx="178" cy="38" r="12" fill="#DDE5D8" stroke="#1E4A3C" stroke-width="1.6" />
+        </svg>
+      </div>
+      <p class="eyebrow">404 / NOT FOUND</p>
+      <h1 class="not-found__title">这一页不在笔记里。</h1>
+      <p class="not-found__alt" lang="en">This page is not in the notebook.</p>
+      <p class="not-found__lead">
+        可能是链接旧了，或者这一页还没有被写下。你可以回到首页，或者从研究、笔记重新开始。
+      </p>
+      <div class="not-found__actions">
+        <a class="btn btn--primary" href={langPath('zh')}>
+          回到首页
+          <Icon name="arrow-right" size={18} />
+        </a>
+        <a class="btn btn--ghost" href={langPath('zh', 'research')}>
+          看研究
+          <Icon name="arrow-up-right" size={18} />
+        </a>
+        <a class="btn btn--ghost" href={langPath('zh', 'notebook')}>
+          读笔记
+          <Icon name="arrow-up-right" size={18} />
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

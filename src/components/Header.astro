@@ -1,0 +1,60 @@
+---
+import { NAV, SITE, UI, langPath, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  altHref: string;
+  section?: string;
+}
+
+const { lang, altHref, section = '' } = Astro.props;
+const ui = UI[lang];
+---
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={langPath(lang)} aria-label={ui.homeAria}>
+      <span class="brand-mark" aria-hidden="true">HK</span>
+      <span class="brand-text">
+        <span class="brand-name">{SITE.name[lang]}</span>
+        <span class="brand-sub">{lang === 'zh' ? '研究笔记' : 'Research Notebook'}</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label={ui.primaryNav}>
+      {
+        NAV.map((item) => (
+          <a
+            class:list={[
+              'nav-link',
+              item.key === 'cv' ? 'nav-cv' : '',
+              section === item.key ? 'is-active' : '',
+            ]}
+            href={langPath(lang, item.path)}
+            aria-current={section === item.key ? 'page' : undefined}
+          >
+            {item.label[lang]}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="header-tools">
+      <div class="lang-switch" role="group" aria-label={ui.language}>
+        {
+          lang === 'zh' ? (
+            <>
+              <span class="lang-current" aria-current="true">中</span>
+              <a href={altHref} lang="en" hreflang="en" aria-label={ui.switchLanguage}>EN</a>
+            </>
+          ) : (
+            <>
+              <a href={altHref} lang="zh-CN" hreflang="zh-CN" aria-label={ui.switchLanguage}>中</a>
+              <span class="lang-current" aria-current="true">EN</span>
+            </>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,8 @@
+---
+import CvPage from '../components/pages/CvPage.astro';
+import { getProjects } from '../lib/content';
+
+const projects = await getProjects('zh');
+---
+
+<CvPage lang="zh" projects={projects} />

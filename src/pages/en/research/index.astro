@@ -1,0 +1,8 @@
+---
+import ResearchPage from '../../../components/pages/ResearchPage.astro';
+import { getProjects } from '../../../lib/content';
+
+const projects = await getProjects('en');
+---
+
+<ResearchPage lang="en" projects={projects} />

@@ -1,0 +1,136 @@
+---
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/noto-serif-sc';
+import '@fontsource-variable/noto-sans-sc';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '../styles/global.css';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE, UI, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  altHref: string;
+  section?: string;
+  bodyClass?: string;
+  noindex?: boolean;
+}
+
+const {
+  lang,
+  title,
+  description = SITE.description[lang],
+  altHref,
+  section = '',
+  bodyClass = '',
+  noindex = false,
+} = Astro.props;
+const ui = UI[lang];
+---
+
+<!doctype html>
+<html lang={lang === 'zh' ? 'zh-CN' : 'en'} data-lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE.name[lang]} />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#F4EFE5" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang === 'zh' ? 'zh_CN' : 'en_US'} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('js');
+      }
+    </script>
+  </head>
+  <body id="top" class:list={['site-body', bodyClass]}>
+    <a class="skip-link" href="#main">{ui.skip}</a>
+    <Header lang={lang} altHref={altHref} section={section} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+
+    <script>
+      // Copy-to-clipboard for the footer email button.
+      const copyButtons = document.querySelectorAll('[data-copy-email]');
+      for (const button of copyButtons) {
+        button.addEventListener('click', async () => {
+          const email = button.getAttribute('data-email') || '';
+          let copied = false;
+          try {
+            if (navigator.clipboard && window.isSecureContext) {
+              await navigator.clipboard.writeText(email);
+              copied = true;
+            }
+          } catch {
+            copied = false;
+          }
+          if (!copied) {
+            const field = document.createElement('textarea');
+            field.value = email;
+            field.setAttribute('readonly', '');
+            field.style.position = 'fixed';
+            field.style.opacity = '0';
+            document.body.appendChild(field);
+            field.select();
+            try {
+              copied = document.execCommand('copy');
+            } catch {
+              copied = false;
+            }
+            field.remove();
+          }
+          const label = button.querySelector('[data-copy-label]');
+          const original = label ? label.textContent : '';
+          if (label) {
+            label.textContent = copied
+              ? button.getAttribute('data-copied-label') || 'Copied'
+              : button.getAttribute('data-copy-failed-label') || 'Copy failed';
+          }
+          button.classList.toggle('is-copied', copied);
+          window.setTimeout(() => {
+            if (label) label.textContent = original;
+            button.classList.remove('is-copied');
+          }, 2200);
+        });
+      }
+
+      // Quiet scroll-in reveal; content is visible when JS or motion is reduced.
+      const revealElements = document.querySelectorAll('[data-reveal]');
+      if (revealElements.length) {
+        if (
+          !('IntersectionObserver' in window) ||
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ) {
+          revealElements.forEach((element) => element.classList.add('is-visible'));
+        } else {
+          const observer = new IntersectionObserver(
+            (entries, currentObserver) => {
+              for (const entry of entries) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  currentObserver.unobserve(entry.target);
+                }
+              }
+            },
+            { rootMargin: '0px 0px -6% 0px', threshold: 0.06 },
+          );
+          revealElements.forEach((element) => observer.observe(element));
+        }
+      }
+    </script>
+  </body>
+</html>

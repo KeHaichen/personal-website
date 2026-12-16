@@ -1,0 +1,27 @@
+{
+  "name": "haichen-ke-research-notebook",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "可海辰 · 研究笔记 / Haichen Ke · Research Notebook",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "cv:pdf": "node scripts/export-cv-pdfs.mjs",
+    "previews": "node scripts/capture-previews.mjs",
+    "qa": "node scripts/qa.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource-variable/noto-sans-sc": "^5.3.2",
+    "@fontsource-variable/noto-serif-sc": "^5.3.2",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "astro": "^7.5.1"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.2.0"
+  }
+}

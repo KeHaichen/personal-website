@@ -1,0 +1,103 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../Icon.astro';
+import {
+  SITE,
+  altPath,
+  formatDate,
+  langPath,
+  tagLabel,
+  type Lang,
+} from '../../data/site';
+import type { LocalizedNote } from '../../lib/content';
+
+interface Props {
+  lang: Lang;
+  note: LocalizedNote;
+}
+
+const { lang, note } = Astro.props;
+const { entry, slug, fallback } = note;
+const data = entry.data;
+const { Content } = await render(entry);
+const isZh = lang === 'zh';
+
+const c = isZh
+  ? {
+      back: '全部笔记',
+      kicker: 'NOTEBOOK / NOTE',
+      fallback: '这篇笔记的英文版尚未完成，当前显示中文原文。',
+      tagsLabel: '标签',
+      readTime: '记录',
+      notesLink: '返回研究笔记',
+      written: '写于',
+    }
+  : {
+      back: 'All notes',
+      kicker: 'NOTEBOOK / NOTE',
+      fallback: 'The English version of this note is still pending; the Chinese original is shown below.',
+      tagsLabel: 'Tags',
+      readTime: 'Note',
+      notesLink: 'Back to notebook',
+      written: 'Written',
+    };
+
+const pageTitle = `${data.title} — ${SITE.title[lang]}`;
+---
+
+<BaseLayout
+  lang={lang}
+  title={pageTitle}
+  description={data.summary}
+  altHref={altPath(lang, `notebook/${slug}`)}
+  section="notebook"
+>
+  <article class="page-note">
+    <header class="note-head">
+      <div class="container note-head__grid">
+        <div class="note-head__rail" data-reveal>
+          <a class="back-link" href={langPath(lang, 'notebook')}>
+            <Icon name="arrow-right" class="icon-flip" size={16} />
+            {c.back}
+          </a>
+          <div class="note-head__meta">
+            <p class="mono">{formatDate(data.date, lang)}</p>
+            <p class="mono note-head__note">NOTE</p>
+          </div>
+          <div class="tag-row">
+            {data.tags.map((tag) => <span class="tag">{tagLabel(tag, lang)}</span>)}
+            {fallback && <span class="tag tag--muted">{isZh ? '中文原文' : 'Chinese original'}</span>}
+          </div>
+        </div>
+
+        <div class="note-head__main" data-reveal>
+          <p class="eyebrow">{c.kicker}</p>
+          <h1 class="note-title">{data.title}</h1>
+          <p class="note-summary">{data.summary}</p>
+        </div>
+      </div>
+    </header>
+
+    {
+      fallback && (
+        <div class="container">
+          <p class="fallback-notice" role="note">{c.fallback}</p>
+        </div>
+      )
+    }
+
+    <div class="container note-body-wrap">
+      <div class="note-body prose" data-reveal>
+        <Content />
+      </div>
+    </div>
+
+    <nav class="container note-nav" aria-label={isZh ? '笔记导航' : 'Note navigation'}>
+      <a class="project-nav__back" href={langPath(lang, 'notebook')}>
+        <Icon name="arrow-right" class="icon-flip" size={18} />
+        {c.notesLink}
+      </a>
+    </nav>
+  </article>
+</BaseLayout>

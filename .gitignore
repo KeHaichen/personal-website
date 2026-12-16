@@ -1,0 +1,16 @@
+# dependencies & build output
+node_modules/
+dist/
+.astro/
+
+# local preview artefacts
+.preview/
+
+# raw source assets (kept locally; web-ready derivatives live in public/)
+个人简历原稿.docx
+个人照片.jpg
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log

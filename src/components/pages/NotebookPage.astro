@@ -1,8 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Icon from '../Icon.astro';
 import {
-  SITE,
   TAGS,
   altPath,
   formatDate,
@@ -23,35 +21,29 @@ const isZh = lang === 'zh';
 const c = isZh
   ? {
       pageTitle: '研究笔记 — 可海辰 · 研究笔记',
-      kicker: 'NOTEBOOK / 研究笔记',
       title: '研究笔记',
       lead: '一份公开的实验记录本：研究进展、学习记录与阅读笔记。在结果出现之前，先留下问题；在结果出现之后，也留下方法和失败。',
-      indexLabel: 'INDEX / 索引',
+      indexLabel: '索引',
       all: '全部',
-      entriesLabel: 'ENTRIES / 记录',
-      fallback: '英文版待补，当前显示中文原文',
+      fallback: '中文原文',
       emptyTitle: '这里还没有这一类笔记。',
       emptyBody: '等有了新的问题、学习记录或阅读，它们会出现在这里。',
       noteAside: '笔记是一篇一篇长出来的。',
       read: '阅读笔记',
       filterAria: '按标签筛选笔记',
-      count: (n: number) => `${String(n).padStart(2, '0')} 篇`,
     }
   : {
       pageTitle: 'Notebook — Haichen Ke · Research Notebook',
-      kicker: 'NOTEBOOK',
       title: 'Notebook',
       lead: 'A public lab notebook: research progress, learning notes, and reading notes. Questions first; later, methods and failures alongside the results.',
-      indexLabel: 'INDEX',
+      indexLabel: 'Index',
       all: 'All',
-      entriesLabel: 'ENTRIES',
-      fallback: 'English version pending — showing the Chinese original',
+      fallback: 'Chinese original',
       emptyTitle: 'No notes in this category yet.',
       emptyBody: 'New questions, learning notes, and reading notes will appear here as they are written.',
       noteAside: 'A notebook grows one entry at a time.',
       read: 'Read note',
       filterAria: 'Filter notes by tag',
-      count: (n: number) => `${String(n).padStart(2, '0')} ${n === 1 ? 'entry' : 'entries'}`,
     };
 
 const tagCounts: Record<string, number> = {};
@@ -69,74 +61,54 @@ for (const tag of TAGS) {
   <div class="page-notebook">
     <header class="page-head">
       <div class="container">
-        <p class="eyebrow" data-reveal>{c.kicker}</p>
-        <h1 class="page-title" data-reveal>{c.title}</h1>
-        <p class="page-lead" data-reveal>{c.lead}</p>
+        <h1 class="page-title">{c.title}</h1>
+        <p class="page-sub">{c.lead}</p>
       </div>
     </header>
 
     <section class="section notebook-section">
       <div class="container notebook-layout">
-        <aside class="notebook-aside" data-reveal>
-          <div class="notebook-index">
-            <p class="eyebrow">{c.indexLabel}</p>
-            <div class="filter-list" role="group" aria-label={c.filterAria}>
-              <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">
-                <span>{c.all}</span>
-                <span class="filter-btn__count mono">{String(notes.length).padStart(2, '0')}</span>
-              </button>
-              {
-                TAGS.map((tag) => (
-                  <button
-                    class="filter-btn"
-                    type="button"
-                    data-filter={tag.key}
-                    aria-pressed="false"
-                  >
-                    <span>{tag.label[lang]}</span>
-                    <span class="filter-btn__count mono">{String(tagCounts[tag.key]).padStart(2, '0')}</span>
-                  </button>
-                ))
-              }
-            </div>
-            <p class="notebook-aside__count mono">{c.count(notes.length)}</p>
+        <aside class="notebook-aside">
+          <p class="aside-label mono">{c.indexLabel}</p>
+          <div class="filter-list" role="group" aria-label={c.filterAria}>
+            <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">
+              <span>{c.all}</span>
+              <span class="filter-count mono">{String(notes.length).padStart(2, '0')}</span>
+            </button>
+            {
+              TAGS.map((tag) => (
+                <button class="filter-btn" type="button" data-filter={tag.key} aria-pressed="false">
+                  <span>{tag.label[lang]}</span>
+                  <span class="filter-count mono">{String(tagCounts[tag.key]).padStart(2, '0')}</span>
+                </button>
+              ))
+            }
           </div>
-          <p class="notebook-aside__note">{c.noteAside}</p>
+          <p class="notebook-note">{c.noteAside}</p>
         </aside>
 
         <div class="notebook-main">
-          <div class="subhead" data-reveal>
-            <p class="eyebrow">{c.entriesLabel}</p>
-            <span class="subhead__rule" aria-hidden="true"></span>
-          </div>
-
-          <div class="note-list">
+          <div class="entry-list">
             {
-              notes.map((note, index) => (
-                <article
-                  class="note-row"
-                  data-note-tags={note.entry.data.tags.join(',')}
-                >
-                  <a class="note-row__link" href={notePath(lang, note.slug)}>
-                    <div class="note-row__meta">
-                      <span class="mono">NOTE {String(index + 1).padStart(3, '0')}</span>
-                      <span class="mono">{formatDate(note.entry.data.date, lang)}</span>
-                    </div>
-                    <div class="note-row__body">
-                      <div class="tag-row">
-                        {note.entry.data.tags.map((tag) => <span class="tag">{tagLabel(tag, lang)}</span>)}
-                        {note.fallback && <span class="tag tag--muted">{c.fallback}</span>}
-                      </div>
-                      <h2 class="note-row__title">{note.entry.data.title}</h2>
-                      <p class="note-row__summary">{note.entry.data.summary}</p>
-                      <span class="note-row__cta">
-                        {c.read}
-                        <Icon name="arrow-right" size={18} />
-                      </span>
-                    </div>
-                    <span class="note-row__arrow" aria-hidden="true">
-                      <Icon name="arrow-up-right" size={28} />
-                    </span>
+              notes.map((note) => (
+                <article class="entry" data-note-tags={note.entry.data.tags.join(',')}>
+                  <p class="entry-meta">
+                    <span>{formatDate(note.entry.data.date, lang)}</span>
+                    <span class="entry-sep" aria-hidden="true">·</span>
+                    <span>{note.entry.data.tags.map((tag) => tagLabel(tag, lang)).join(' / ')}</span>
+                    {note.fallback && (
+                      <>
+                        <span class="entry-sep" aria-hidden="true">·</span>
+                        <span>{c.fallback}</span>
+                      </>
+                    )}
+                  </p>
+                  <h2 class="entry-title">
+                    <a href={notePath(lang, note.slug)}>{note.entry.data.title}</a>
+                  </h2>
+                  <p class="entry-summary">{note.entry.data.summary}</p>
+                  <a class="link-arrow" href={notePath(lang, note.slug)}>
+                    {c.read} <span aria-hidden="true">→</span>
                   </a>
                 </article>
               ))

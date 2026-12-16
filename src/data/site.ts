@@ -3,6 +3,10 @@ export type Lang = 'zh' | 'en';
 export const SITE = {
   email: '2742017488@qq.com',
   portrait: '/images/portrait.webp',
+  heroArt: {
+    light: '/images/hero-nucleosome-light.webp',
+    dark: '/images/hero-nucleosome-dark.webp',
+  },
   cv: {
     zh: '/cv/Haichen-Ke-CV-zh.pdf',
     en: '/cv/Haichen-Ke-CV-en.pdf',
@@ -17,8 +21,8 @@ export const SITE = {
     en: 'Haichen Ke',
   },
   description: {
-    zh: '可海辰的研究笔记：从蛋白质表达、纯化与递送系统，走向异染色质起始的分子机制。',
-    en: 'The research notebook of Haichen Ke: from protein expression, purification, and delivery systems toward the molecular mechanisms of heterochromatin initiation.',
+    zh: '可海辰的研究笔记：以异染色质如何起始为问题，记录从蛋白质表达、纯化与递送，到染色质生物学的训练与思考。',
+    en: 'The research notebook of Haichen Ke: a record of training and thinking on how heterochromatin initiates, from protein expression, purification, and delivery to chromatin biology.',
   },
 } as const;
 
@@ -42,14 +46,11 @@ export const UI = {
     language: '语言',
     switchLanguage: 'Switch to English',
     homeAria: '可海辰 · 研究笔记 — 返回首页',
-    footerTagline: '一份公开的研究笔记：问题、方法与未完成的思考。',
-    footerContact: '写信给我',
-    footerPages: '页面',
-    footerElsewhere: '继续阅读',
-    updated: '更新于',
+    copyEmail: '复制邮箱',
+    copied: '已复制',
+    copyFailed: '复制失败，请手动复制',
     backToTop: '回到顶部',
-    colophon:
-      '以 Astro 构建 · 字体：Newsreader、Inter、Noto Serif SC、Noto Sans SC、IBM Plex Mono',
+    updated: '更新于',
   },
   en: {
     skip: 'Skip to content',
@@ -57,14 +58,11 @@ export const UI = {
     language: 'Language',
     switchLanguage: '切换到中文',
     homeAria: 'Haichen Ke · Research Notebook — home',
-    footerTagline: 'A public notebook of questions, methods, and unfinished thoughts.',
-    footerContact: 'Write to me',
-    footerPages: 'Pages',
-    footerElsewhere: 'Keep reading',
-    updated: 'Updated',
+    copyEmail: 'Copy email',
+    copied: 'Copied',
+    copyFailed: 'Copy failed — please copy manually',
     backToTop: 'Back to top',
-    colophon:
-      'Built with Astro · Type: Newsreader, Inter, Noto Serif SC, Noto Sans SC, IBM Plex Mono',
+    updated: 'Updated',
   },
 } as const;
 

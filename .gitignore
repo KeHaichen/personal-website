@@ -10,6 +10,10 @@ dist/
 个人简历原稿.docx
 个人照片.jpg
 
+# Python caches
+__pycache__/
+*.pyc
+
 # OS / editor noise
 .DS_Store
 Thumbs.db

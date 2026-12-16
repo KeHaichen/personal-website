@@ -34,26 +34,22 @@ const ui = UI[lang];
 ---
 
 <!doctype html>
-<html lang={lang === 'zh' ? 'zh-CN' : 'en'} data-lang={lang}>
+<html lang={lang === 'zh' ? 'zh-CN' : 'en'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={SITE.name[lang]} />
-    <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#F4EFE5" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e0f10" media="(prefers-color-scheme: dark)" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={lang === 'zh' ? 'zh_CN' : 'en_US'} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <script is:inline>
-      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.documentElement.classList.add('js');
-      }
-    </script>
   </head>
   <body id="top" class:list={['site-body', bodyClass]}>
     <a class="skip-link" href="#main">{ui.skip}</a>
@@ -106,30 +102,6 @@ const ui = UI[lang];
             button.classList.remove('is-copied');
           }, 2200);
         });
-      }
-
-      // Quiet scroll-in reveal; content is visible when JS or motion is reduced.
-      const revealElements = document.querySelectorAll('[data-reveal]');
-      if (revealElements.length) {
-        if (
-          !('IntersectionObserver' in window) ||
-          window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        ) {
-          revealElements.forEach((element) => element.classList.add('is-visible'));
-        } else {
-          const observer = new IntersectionObserver(
-            (entries, currentObserver) => {
-              for (const entry of entries) {
-                if (entry.isIntersecting) {
-                  entry.target.classList.add('is-visible');
-                  currentObserver.unobserve(entry.target);
-                }
-              }
-            },
-            { rootMargin: '0px 0px -6% 0px', threshold: 0.06 },
-          );
-          revealElements.forEach((element) => observer.observe(element));
-        }
       }
     </script>
   </body>

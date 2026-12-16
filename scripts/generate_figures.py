@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the site's hand-drawn schematic figures and favicon.
+"""Generate the two project schematics and the favicon.
 
 All figures are original vector drawings generated from small geometric
 primitives: no stock images, no external assets. The output lives in
@@ -14,28 +14,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FIG_DIR = ROOT / "public" / "images" / "figures"
 
-PAPER = "#F4EFE5"
-PAPER_SOFT = "#FBF8F2"
-INK = "#1D2621"
-GREEN = "#1E4A3C"
-GREEN_DEEP = "#17372F"
-MOSS = "#DDE5D8"
-LINE = "#CFC6B4"
-MUTED = "#6E756C"
-CORAL = "#A9472F"
-CORAL_LIGHT = "#D98A6C"
-MINT = "#BFD8CB"
-
-
-def arc(cx: float, cy: float, r: float, a0: float, a1: float) -> str:
-    """SVG arc path from a0 to a1 degrees (clockwise in screen coordinates)."""
-    x0 = cx + r * math.cos(math.radians(a0))
-    y0 = cy + r * math.sin(math.radians(a0))
-    x1 = cx + r * math.cos(math.radians(a1))
-    y1 = cy + r * math.sin(math.radians(a1))
-    large = 1 if abs(a1 - a0) > 180 else 0
-    sweep = 1 if a1 > a0 else 0
-    return f"M {x0:.1f} {y0:.1f} A {r:.1f} {r:.1f} 0 {large} {sweep} {x1:.1f} {y1:.1f}"
+PAPER = "#F7F5F1"
+PAPER_SOFT = "#FFFFFF"
+INK = "#151515"
+GREEN = "#0F6B62"
+MOSS = "#DDEBE8"
+MUTED = "#6B6B6B"
+CORAL = "#C56A3D"
 
 
 def wave(x0: float, x1: float, y0: float, amp: float, period: float, phase: float = 0.0, step: float = 3.0) -> str:
@@ -48,91 +33,6 @@ def wave(x0: float, x1: float, y0: float, amp: float, period: float, phase: floa
     return "M " + " L ".join(pts)
 
 
-def heterochromatin() -> str:
-    w, h = 900, 510
-    out = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-labelledby="hc-title hc-desc">',
-        '<title id="hc-title">Heterochromatin initiation schematic</title>',
-        '<desc id="hc-desc">A string of nucleosomes changes from an open, spaced array into a compacted heterochromatin array marked with H3K9me3. An arrow labelled initiation asks where the transition begins.</desc>',
-        "<defs>",
-        '<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#F4EFE5" opacity="0.16"/></pattern>',
-        '<linearGradient id="condensed" x1="0" x2="1"><stop offset="0" stop-color="#F4EFE5" stop-opacity="0"/><stop offset="0.18" stop-color="#F4EFE5" stop-opacity="0.07"/><stop offset="1" stop-color="#F4EFE5" stop-opacity="0.07"/></linearGradient>',
-        '<filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>',
-        "</defs>",
-        f'<rect width="{w}" height="{h}" fill="none"/>',
-        f'<rect width="{w}" height="{h}" fill="url(#dots)"/>',
-        f'<text x="38" y="44" fill="{PAPER}" opacity="0.62" font-family="IBM Plex Mono, Consolas, monospace" font-size="12" letter-spacing="2.2">FIG. 1 / CHROMATIN</text>',
-        f'<text x="862" y="44" fill="{PAPER}" opacity="0.42" font-family="IBM Plex Mono, Consolas, monospace" font-size="11" letter-spacing="1.5" text-anchor="end">SCHEMATIC · NOT TO SCALE</text>',
-    ]
-
-    # condensed-region backdrop
-    out += [
-        '<rect x="420" y="180" width="330" height="176" rx="20" fill="url(#condensed)" stroke="#F4EFE5" stroke-opacity="0.16" stroke-dasharray="4 7"/>',
-    ]
-
-    # DNA thread: open on the left, compact on the right.
-    out += [
-        f'<path d="{wave(48, 345, 272, 9, 36)}" fill="none" stroke="{PAPER}" stroke-width="4.2" stroke-linecap="round" opacity="0.92"/>',
-        f'<path d="{wave(48, 345, 272, 9, 36, 0.35)}" fill="none" stroke="{MINT}" stroke-width="1.5" stroke-linecap="round" opacity="0.85"/>',
-        f'<path d="{wave(420, 855, 272, 4, 19)}" fill="none" stroke="{PAPER}" stroke-width="4.2" stroke-linecap="round" opacity="0.92"/>',
-        f'<path d="{wave(420, 855, 272, 4, 19, 0.35)}" fill="none" stroke="{MINT}" stroke-width="1.5" stroke-linecap="round" opacity="0.85"/>',
-    ]
-
-    open_x = [112, 174, 236, 298]
-    closed_x = [462, 507, 552, 597, 642, 687, 732]
-    closed_y = [272, 267, 274, 268, 273, 268, 272]
-
-    def nucleosome(cx: float, cy: float, fill: str, marks: bool = False, delay: float = 0.0) -> list[str]:
-        parts = [
-            # DNA wrapped around the histone octamer
-            f'<path d="{arc(cx, cy, 36, 198, 342)}" fill="none" stroke="{PAPER}" stroke-width="2" opacity="0.62"/>',
-            f'<path d="{arc(cx, cy, 36, 18, 162)}" fill="none" stroke="{PAPER}" stroke-width="2" opacity="0.42"/>',
-            f'<circle cx="{cx}" cy="{cy}" r="27" fill="{fill}" stroke="{PAPER}" stroke-width="1.6"/>',
-            f'<circle cx="{cx}" cy="{cy}" r="15" fill="none" stroke="{GREEN_DEEP}" stroke-width="1.4" opacity="0.35"/>',
-        ]
-        if marks:
-            parts += [
-                f'<circle cx="{cx - 8:.1f}" cy="{cy - 22:.1f}" r="3.4" fill="{CORAL_LIGHT}"/>',
-                f'<circle cx="{cx + 9:.1f}" cy="{cy - 24:.1f}" r="3.4" fill="{CORAL_LIGHT}"/>',
-                f'<circle cx="{cx + 23:.1f}" cy="{cy - 8:.1f}" r="3.4" fill="{CORAL_LIGHT}"/>',
-            ]
-        return parts
-
-    for i, x in enumerate(open_x):
-        out += nucleosome(x, 272 + (i % 2) * 2, PAPER)
-    for i, (x, y) in enumerate(zip(closed_x, closed_y)):
-        out += nucleosome(x, y, MINT, marks=True)
-
-    # initiation arrow
-    out += [
-        f'<path d="M 344 272 C 372 272, 388 272, 416 272" fill="none" stroke="{CORAL_LIGHT}" stroke-width="2.4" stroke-linecap="round"/>',
-        f'<path d="M 407 263 L 420 272 L 407 281" fill="none" stroke="{CORAL_LIGHT}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
-        f'<text x="382" y="202" fill="{CORAL_LIGHT}" font-family="IBM Plex Mono, Consolas, monospace" font-size="16" letter-spacing="2.4" text-anchor="middle">INITIATION?</text>',
-        f'<text x="382" y="234" fill="{CORAL_LIGHT}" font-family="Noto Serif SC, Songti SC, SimSun, serif" font-size="20" text-anchor="middle">起始？</text>',
-        f'<text x="382" y="328" fill="{PAPER}" opacity="0.28" font-family="Newsreader, Georgia, serif" font-size="64" font-style="italic" text-anchor="middle">?</text>',
-    ]
-
-    # region labels
-    out += [
-        f'<path d="M 82 365 H 330" stroke="{PAPER}" stroke-opacity="0.32" stroke-width="1"/>',
-        f'<text x="82" y="396" fill="{PAPER}" font-family="IBM Plex Mono, Consolas, monospace" font-size="15" letter-spacing="2.2">OPEN CHROMATIN</text>',
-        f'<text x="82" y="424" fill="{PAPER}" opacity="0.68" font-family="Noto Serif SC, Songti SC, SimSun, serif" font-size="18">开放染色质</text>',
-        f'<path d="M 446 365 H 766" stroke="{PAPER}" stroke-opacity="0.32" stroke-width="1"/>',
-        f'<text x="446" y="396" fill="{PAPER}" font-family="IBM Plex Mono, Consolas, monospace" font-size="15" letter-spacing="2.2">HETEROCHROMATIN</text>',
-        f'<text x="446" y="424" fill="{PAPER}" opacity="0.68" font-family="Noto Serif SC, Songti SC, SimSun, serif" font-size="18">异染色质</text>',
-    ]
-
-    # H3K9me3 annotation
-    out += [
-        f'<path d="M 706 198 L 736 232" stroke="{CORAL_LIGHT}" stroke-width="1.2" opacity="0.8"/>',
-        f'<circle cx="736" cy="232" r="2.4" fill="{CORAL_LIGHT}"/>',
-        f'<text x="706" y="186" fill="{CORAL_LIGHT}" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" letter-spacing="1.6" text-anchor="end">H3K9me3</text>',
-    ]
-
-    out.append("</svg>")
-    return "\n".join(out)
-
-
 def ferritin() -> str:
     w, h = 900, 560
     cx, cy = 292, 306
@@ -141,7 +41,7 @@ def ferritin() -> str:
         '<title id="ft-title">Ferritin cage and siRNA assembly schematic</title>',
         '<desc id="ft-desc">A ring of 24 ferritin subunits forms a hollow cage containing three short siRNA duplexes, with labels for the His-tag, the 24-mer cage, siRNA cargo, and acid-induced assembly.</desc>',
         "<defs>",
-        '<pattern id="dots2" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#1E4A3C" opacity="0.13"/></pattern>',
+        '<pattern id="dots2" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#0F6B62" opacity="0.12"/></pattern>',
         "</defs>",
         f'<rect width="{w}" height="{h}" fill="url(#dots2)"/>',
         f'<text x="38" y="44" fill="{GREEN}" font-family="IBM Plex Mono, Consolas, monospace" font-size="11" letter-spacing="2.2">FIG. 1 / FERRITIN CAGE</text>',
@@ -229,7 +129,7 @@ def cbass() -> str:
         '<title id="cb-title">PNP-SAVED purification and activity workflow</title>',
         '<desc id="cb-desc">A five-step workflow from plasmid design and protein expression through purification, tag cleavage, and activity assays for the CBASS effector PNP-SAVED.</desc>',
         "<defs>",
-        '<pattern id="dots3" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#1E4A3C" opacity="0.13"/></pattern>',
+        '<pattern id="dots3" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#0F6B62" opacity="0.12"/></pattern>',
         "</defs>",
         f'<rect width="{w}" height="{h}" fill="url(#dots3)"/>',
         f'<text x="38" y="44" fill="{GREEN}" font-family="IBM Plex Mono, Consolas, monospace" font-size="11" letter-spacing="2.2">FIG. 2 / CBASS EFFECTOR</text>',
@@ -333,24 +233,10 @@ def cbass() -> str:
 
 def favicon() -> str:
     return """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="13" fill="#1E4A3C"/>
-  <rect x="5" y="5" width="54" height="54" rx="9" fill="none" stroke="#F4EFE5" stroke-opacity="0.4"/>
-  <text x="32" y="42" fill="#F4EFE5" font-family="Georgia, 'Times New Roman', serif" font-size="29" font-weight="600" text-anchor="middle" letter-spacing="-1">HK</text>
-  <circle cx="17" cy="49" r="2.2" fill="#D98A6C"/>
-  <path d="M 19 49 C 23 46, 26 52, 30 49" fill="none" stroke="#D98A6C" stroke-width="1.3"/>
-  <circle cx="32" cy="49" r="2.2" fill="#D98A6C"/>
-</svg>
-"""
-
-
-def paper_grain() -> str:
-    return """<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220">
-  <filter id="n">
-    <feTurbulence type="fractalNoise" baseFrequency="0.86" numOctaves="2" stitchTiles="stitch"/>
-    <feColorMatrix type="saturate" values="0"/>
-    <feComponentTransfer><feFuncA type="linear" slope="0.18"/></feComponentTransfer>
-  </filter>
-  <rect width="220" height="220" filter="url(#n)" opacity="0.42"/>
+  <rect width="64" height="64" rx="12" fill="#0F6B62"/>
+  <rect x="5" y="5" width="54" height="54" rx="8" fill="none" stroke="#F7F5F1" stroke-opacity="0.35"/>
+  <text x="32" y="42" fill="#F7F5F1" font-family="Georgia, 'Times New Roman', serif" font-size="29" font-weight="600" text-anchor="middle" letter-spacing="-1">HK</text>
+  <circle cx="49" cy="49" r="2.4" fill="#D98A63"/>
 </svg>
 """
 
@@ -358,12 +244,10 @@ def paper_grain() -> str:
 def main() -> None:
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     (ROOT / "public").mkdir(exist_ok=True)
-    (FIG_DIR / "heterochromatin.svg").write_text(heterochromatin(), encoding="utf-8")
     (FIG_DIR / "ferritin.svg").write_text(ferritin(), encoding="utf-8")
     (FIG_DIR / "cbass.svg").write_text(cbass(), encoding="utf-8")
     (ROOT / "public" / "favicon.svg").write_text(favicon(), encoding="utf-8")
-    (ROOT / "public" / "images" / "paper-grain.svg").write_text(paper_grain(), encoding="utf-8")
-    print("wrote figures: heterochromatin.svg, ferritin.svg, cbass.svg, favicon.svg, paper-grain.svg")
+    print("wrote figures: ferritin.svg, cbass.svg, favicon.svg")
 
 
 if __name__ == "__main__":

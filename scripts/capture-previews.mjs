@@ -24,19 +24,27 @@ const mobile = { width: 390, height: 844, dpr: 2, mobile: true, fullPage: true }
 
 const shots = [
   { name: 'home-hero-desktop', path: '/', ...desktop, fullPage: false },
+  { name: 'home-hero-dark', path: '/', ...desktop, fullPage: false, scheme: 'dark' },
   { name: 'home-desktop', path: '/', ...desktop },
+  { name: 'home-dark', path: '/', ...desktop, scheme: 'dark' },
   { name: 'home-mobile', path: '/', ...mobile },
   { name: '404-desktop', path: '/404.html', ...desktop },
+  { name: '404-dark', path: '/404.html', ...desktop, scheme: 'dark' },
   { name: '404-mobile', path: '/404.html', ...mobile },
   { name: 'research-desktop', path: '/research/', ...desktop },
+  { name: 'research-dark', path: '/research/', ...desktop, scheme: 'dark' },
   { name: 'research-mobile', path: '/research/', ...mobile },
   { name: 'project-ferritin-desktop', path: '/research/ferritin-sirna-delivery/', ...desktop },
+  { name: 'project-ferritin-dark', path: '/research/ferritin-sirna-delivery/', ...desktop, scheme: 'dark' },
   { name: 'project-ferritin-mobile', path: '/research/ferritin-sirna-delivery/', ...mobile },
   { name: 'notebook-desktop', path: '/notebook/', ...desktop },
+  { name: 'notebook-dark', path: '/notebook/', ...desktop, scheme: 'dark' },
   { name: 'notebook-mobile', path: '/notebook/', ...mobile },
   { name: 'note-desktop', path: '/notebook/why-heterochromatin/', ...desktop },
+  { name: 'note-dark', path: '/notebook/why-heterochromatin/', ...desktop, scheme: 'dark' },
   { name: 'note-mobile', path: '/notebook/why-heterochromatin/', ...mobile },
   { name: 'cv-desktop', path: '/cv/', ...desktop },
+  { name: 'cv-dark', path: '/cv/', ...desktop, scheme: 'dark' },
   { name: 'cv-mobile', path: '/cv/', ...mobile },
   { name: 'home-en-desktop', path: '/en/', ...desktop },
   { name: 'research-en-desktop', path: '/en/research/', ...desktop },
@@ -61,6 +69,9 @@ async function main() {
       isMobile: shot.mobile,
       hasTouch: shot.mobile,
     });
+    await page.emulateMediaFeatures([
+      { name: 'prefers-color-scheme', value: shot.scheme || 'light' },
+    ]);
     const response = await page.goto(`${BASE}${shot.path}`, {
       waitUntil: 'networkidle0',
       timeout: 60_000,
@@ -80,12 +91,6 @@ async function main() {
         ),
         new Promise((resolve) => setTimeout(resolve, 5000)),
       ]);
-    });
-    // Show every reveal block for the static QA capture; motion itself is tested separately.
-    await page.evaluate(() => {
-      document.querySelectorAll('[data-reveal]').forEach((element) => {
-        element.classList.add('is-visible');
-      });
     });
     await new Promise((resolve) => setTimeout(resolve, 900));
     const metrics = await page.evaluate(() => ({

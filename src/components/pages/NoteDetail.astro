@@ -1,7 +1,6 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Icon from '../Icon.astro';
 import {
   SITE,
   altPath,
@@ -26,21 +25,15 @@ const isZh = lang === 'zh';
 const c = isZh
   ? {
       back: '全部笔记',
-      kicker: 'NOTEBOOK / NOTE',
+      noteLabel: '笔记',
       fallback: '这篇笔记的英文版尚未完成，当前显示中文原文。',
-      tagsLabel: '标签',
-      readTime: '记录',
       notesLink: '返回研究笔记',
-      written: '写于',
     }
   : {
       back: 'All notes',
-      kicker: 'NOTEBOOK / NOTE',
+      noteLabel: 'NOTE',
       fallback: 'The English version of this note is still pending; the Chinese original is shown below.',
-      tagsLabel: 'Tags',
-      readTime: 'Note',
       notesLink: 'Back to notebook',
-      written: 'Written',
     };
 
 const pageTitle = `${data.title} — ${SITE.title[lang]}`;
@@ -54,50 +47,49 @@ const pageTitle = `${data.title} — ${SITE.title[lang]}`;
   section="notebook"
 >
   <article class="page-note">
-    <header class="note-head">
-      <div class="container note-head__grid">
-        <div class="note-head__rail" data-reveal>
+    <div class="container">
+      <div class="note-article">
+        <div class="note-top">
           <a class="back-link" href={langPath(lang, 'notebook')}>
-            <Icon name="arrow-right" class="icon-flip" size={16} />
-            {c.back}
+            <span aria-hidden="true">←</span> {c.back}
           </a>
-          <div class="note-head__meta">
-            <p class="mono">{formatDate(data.date, lang)}</p>
-            <p class="mono note-head__note">NOTE</p>
-          </div>
-          <div class="tag-row">
-            {data.tags.map((tag) => <span class="tag">{tagLabel(tag, lang)}</span>)}
-            {fallback && <span class="tag tag--muted">{isZh ? '中文原文' : 'Chinese original'}</span>}
-          </div>
+          <span class="mono">{c.noteLabel}</span>
         </div>
 
-        <div class="note-head__main" data-reveal>
-          <p class="eyebrow">{c.kicker}</p>
+        <header class="note-head">
+          <p class="note-meta">
+            <span>{formatDate(data.date, lang)}</span>
+            <span class="entry-sep" aria-hidden="true">·</span>
+            <span>{data.tags.map((tag) => tagLabel(tag, lang)).join(' / ')}</span>
+            {
+              fallback && (
+                <>
+                  <span class="entry-sep" aria-hidden="true">·</span>
+                  <span>{isZh ? '中文原文' : 'Chinese original'}</span>
+                </>
+              )
+            }
+          </p>
           <h1 class="note-title">{data.title}</h1>
           <p class="note-summary">{data.summary}</p>
-        </div>
-      </div>
-    </header>
+        </header>
 
-    {
-      fallback && (
-        <div class="container">
-          <p class="fallback-notice" role="note">{c.fallback}</p>
-        </div>
-      )
-    }
+        {
+          fallback && (
+            <p class="fallback-notice" role="note">{c.fallback}</p>
+          )
+        }
 
-    <div class="container note-body-wrap">
-      <div class="note-body prose" data-reveal>
-        <Content />
+        <div class="note-body prose">
+          <Content />
+        </div>
+
+        <nav class="note-nav" aria-label={isZh ? '笔记导航' : 'Note navigation'}>
+          <a class="back-link" href={langPath(lang, 'notebook')}>
+            <span aria-hidden="true">←</span> {c.notesLink}
+          </a>
+        </nav>
       </div>
     </div>
-
-    <nav class="container note-nav" aria-label={isZh ? '笔记导航' : 'Note navigation'}>
-      <a class="project-nav__back" href={langPath(lang, 'notebook')}>
-        <Icon name="arrow-right" class="icon-flip" size={18} />
-        {c.notesLink}
-      </a>
-    </nav>
   </article>
 </BaseLayout>

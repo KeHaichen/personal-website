@@ -50,6 +50,7 @@ async function main() {
 
   const internalLinks = new Set();
   const imageIssues = [];
+  const portraitRoutes = [];
 
   for (const route of PAGES) {
     const page = await browser.newPage();
@@ -81,11 +82,18 @@ async function main() {
       if (!image.complete || image.width === 0) {
         imageIssues.push(`${route} -> ${image.src}`);
       }
+      if (image.src.includes('portrait')) portraitRoutes.push(route);
     }
     await page.close();
   }
 
   check('all <img> elements load', imageIssues.length === 0, imageIssues.join('; '));
+  check(
+    'portrait appears only on CV pages',
+    portraitRoutes.length === 2 &&
+      portraitRoutes.every((route) => route === '/cv/' || route === '/en/cv/'),
+    portraitRoutes.join(', ') || 'not found',
+  );
 
   // Internal link and asset responses.
   const broken = [];
@@ -160,6 +168,29 @@ async function main() {
     await page.goto(`${BASE}/en/`, { waitUntil: 'networkidle0' });
     const backHref = await page.$eval('a[hreflang="zh-CN"]', (anchor) => anchor.getAttribute('href'));
     check('language switch returns to /', backHref === '/', String(backHref));
+    await page.close();
+  }
+
+  // Dark mode: theme tokens and the dark hero artwork.
+  {
+    const page = await browser.newPage();
+    await page.setViewport({ width: 1440, height: 900 });
+    await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'dark' }]);
+    await page.goto(`${BASE}/`, { waitUntil: 'networkidle0' });
+    const dark = await page.evaluate(() => ({
+      body: getComputedStyle(document.body).backgroundColor,
+      hero: getComputedStyle(document.querySelector('.hero')).backgroundColor,
+      heroSrc: document.querySelector('.hero-art')?.currentSrc || '',
+      accent: getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(),
+    }));
+    check(
+      'dark mode switches theme and hero artwork',
+      dark.body === 'rgb(14, 15, 16)' &&
+        dark.hero === 'rgb(15, 16, 17)' &&
+        dark.heroSrc.includes('hero-nucleosome-dark') &&
+        dark.accent === '#5cc8bb',
+      JSON.stringify(dark),
+    );
     await page.close();
   }
 

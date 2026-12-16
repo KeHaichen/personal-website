@@ -99,9 +99,16 @@ async function main() {
       }
       await page.evaluate(async () => {
         await document.fonts.ready;
-        document.querySelectorAll('[data-reveal]').forEach((element) => {
-          element.classList.add('is-visible');
-        });
+        await Promise.all(
+          Array.from(document.images).map((image) =>
+            image.complete
+              ? Promise.resolve()
+              : new Promise((resolve) => {
+                  image.addEventListener('load', resolve, { once: true });
+                  image.addEventListener('error', resolve, { once: true });
+                }),
+          ),
+        );
       });
       await new Promise((resolve) => setTimeout(resolve, 700));
       const output = path.join(OUT_DIR, target.file);

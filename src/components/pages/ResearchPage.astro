@@ -1,9 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Icon from '../Icon.astro';
-import ProjectRow from '../ProjectRow.astro';
 import { CV } from '../../data/cv';
-import { SITE, altPath, langPath, type Lang } from '../../data/site';
+import { RESEARCH } from '../../data/research';
+import { altPath, projectPath, type Lang } from '../../data/site';
 import type { LocalizedProject } from '../../lib/content';
 
 interface Props {
@@ -13,86 +12,32 @@ interface Props {
 
 const { lang, projects } = Astro.props;
 const isZh = lang === 'zh';
+const research = RESEARCH[lang];
+const skills = CV[lang].skills;
 
 const c = isZh
   ? {
       pageTitle: '研究 — 可海辰 · 研究笔记',
-      kicker: 'RESEARCH / 研究',
       title: '研究',
-      lead:
-        '我的研究兴趣是异染色质起始的分子机制。这里放着两样东西：我正在走向的问题，以及把我带到这里的早期工作。',
-      directionLabel: 'CURRENT DIRECTION / 当前方向',
-      question: '异染色质如何起始？',
-      questionAlt: 'How does heterochromatin initiate?',
-      statement:
-        '异染色质是基因组中被稳定沉默的区域。我想知道细胞如何识别起始的位置、如何在那里建立沉默标记，以及这一状态如何被维持和继承。',
-      meta: '2027.9 直博 · 北京协和医学院基础医学研究所 · 未来导师 马润泽老师',
-      questionsLabel: 'QUESTIONS I AM CARRYING / 我带着的问题',
-      questions: [
-        {
-          title: '从哪里开始？',
-          body: '哪些区域会被选中？是什么让一个位置成为起始点？',
-        },
-        {
-          title: '沉默如何被写下？',
-          body: '哪些蛋白先到达？沉默标记如何被建立？',
-        },
-        {
-          title: '决定如何被继承？',
-          body: '在 DNA 复制和细胞分裂之后，沉默状态如何被记住？',
-        },
-      ],
-      figureAlt: '开放染色质压缩为异染色质的示意图',
-      earlierLabel: 'EARLIER WORK',
+      lead: '异染色质起始的分子机制。这里放着当前的问题、两段早期工作，以及我用过的方法。',
+      questionsLabel: '我带着的问题',
       earlierTitle: '早期工作',
       earlierLead: '两段本科科研，从不同的角度接近同一个边界。',
-      methodsLabel: 'METHODS',
+      readProject: '阅读项目',
       methodsTitle: '方法与工具',
       methodsLead: '目前用过的方法；随着课题推进，还会继续增加。',
-      nextLabel: 'CONTINUE / 继续',
-      notebookLink: '读研究笔记',
-      cvLink: '查看 CV',
     }
   : {
       pageTitle: 'Research — Haichen Ke · Research Notebook',
-      kicker: 'RESEARCH',
       title: 'Research',
-      lead:
-        'My research interest is the molecular mechanisms of heterochromatin initiation. This page holds two things: the question I am moving toward, and the earlier work that brought me here.',
-      directionLabel: 'CURRENT DIRECTION',
-      question: 'How does heterochromatin initiate?',
-      questionAlt: '异染色质如何起始？',
-      statement:
-        'Heterochromatin is the stably silenced part of the genome. I want to understand how cells recognize where it initiates, how silencing marks are established there, and how that state is maintained and inherited.',
-      meta: 'Starting Sep 2027 · IBMS, CAMS & PUMC · Future advisor: Runze Ma',
-      questionsLabel: 'QUESTIONS I AM CARRYING',
-      questions: [
-        {
-          title: 'Where does it begin?',
-          body: 'Which regions are chosen, and what makes a site an initiation site?',
-        },
-        {
-          title: 'How is silencing written?',
-          body: 'Which proteins arrive first, and how are silencing marks established?',
-        },
-        {
-          title: 'How is the decision inherited?',
-          body: 'How is the silent state remembered through DNA replication and cell division?',
-        },
-      ],
-      figureAlt: 'Schematic of open chromatin compacting into heterochromatin',
-      earlierLabel: 'EARLIER WORK',
+      lead: 'Molecular mechanisms of heterochromatin initiation. Here are the current questions, two earlier projects, and the methods I have worked with.',
+      questionsLabel: 'Questions I am carrying',
       earlierTitle: 'Earlier work',
       earlierLead: 'Two undergraduate projects, two different angles on the same boundary.',
-      methodsLabel: 'METHODS',
+      readProject: 'Read project',
       methodsTitle: 'Methods & tools',
       methodsLead: 'Techniques I have worked with so far; more will be added as the notebook grows.',
-      nextLabel: 'CONTINUE',
-      notebookLink: 'Read the notebook',
-      cvLink: 'View CV',
     };
-
-const skills = CV[lang].skills;
 ---
 
 <BaseLayout
@@ -104,42 +49,32 @@ const skills = CV[lang].skills;
   <div class="page-research">
     <header class="page-head">
       <div class="container">
-        <p class="eyebrow" data-reveal>{c.kicker}</p>
-        <h1 class="page-title" data-reveal>{c.title}</h1>
-        <p class="page-lead" data-reveal>{c.lead}</p>
+        <h1 class="page-title">{c.title}</h1>
+        <p class="page-sub">{c.lead}</p>
       </div>
     </header>
 
-    <section class="direction" aria-labelledby="direction-title">
-      <div class="container">
-        <div class="direction-top">
-          <div class="direction-copy" data-reveal>
-            <p class="eyebrow eyebrow--light">{c.directionLabel}</p>
-            <h2 class="direction-question" id="direction-title">{c.question}</h2>
-            <p class="direction-alt" lang={isZh ? 'en' : 'zh-CN'}>{c.questionAlt}</p>
-            <p class="direction-statement">{c.statement}</p>
-            <p class="direction-meta mono">{c.meta}</p>
-          </div>
-          <figure class="direction-figure" data-reveal>
-            <img
-              src="/images/figures/heterochromatin.svg"
-              alt={c.figureAlt}
-              width="900"
-              height="510"
-              decoding="async"
-            />
-          </figure>
+    <section class="section research-section">
+      <div class="container research-feature">
+        <div class="research-feature__head">
+          <h2>{research.title}</h2>
+          <p class="research-feature__alt" lang={isZh ? 'en' : 'zh-CN'}>{research.alt}</p>
         </div>
+        <div class="research-feature__body">
+          <p>{research.p1}</p>
+          <p>{research.p2}</p>
+          <p class="research-meta">{research.meta}</p>
 
-        <div class="direction-questions" data-reveal>
-          <p class="eyebrow eyebrow--light">{c.questionsLabel}</p>
-          <div class="question-grid">
+          <div class="question-list">
+            <h3 class="question-list__title">{c.questionsLabel}</h3>
             {
-              c.questions.map((question, index) => (
+              research.questions.map((question, index) => (
                 <div class="question-item">
                   <span class="question-item__index mono">{String(index + 1).padStart(2, '0')}</span>
-                  <h3>{question.title}</h3>
-                  <p>{question.body}</p>
+                  <div>
+                    <h4>{question.title}</h4>
+                    <p>{question.body}</p>
+                  </div>
                 </div>
               ))
             }
@@ -148,62 +83,54 @@ const skills = CV[lang].skills;
       </div>
     </section>
 
-    <section class="section earlier-section">
+    <section class="section">
       <div class="container">
-        <div class="section-head" data-reveal>
-          <div>
-            <p class="eyebrow">{c.earlierLabel}</p>
-            <h2 class="section-title">{c.earlierTitle}</h2>
-          </div>
+        <div class="section-head">
+          <h2 class="section-title">{c.earlierTitle}</h2>
         </div>
-        <p class="section-lead" data-reveal>{c.earlierLead}</p>
-        <div class="project-rows">
-          {projects.map((project) => <ProjectRow project={project} lang={lang} />)}
-        </div>
-      </div>
-    </section>
-
-    <section class="section methods-section">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <div>
-            <p class="eyebrow">{c.methodsLabel}</p>
-            <h2 class="section-title">{c.methodsTitle}</h2>
-          </div>
-        </div>
-        <p class="section-lead" data-reveal>{c.methodsLead}</p>
-        <div class="method-groups" data-reveal>
+        <p class="section-lead">{c.earlierLead}</p>
+        <div class="entry-list">
           {
-            skills.map((group, index) => (
-              <div class="method-group">
-                <p class="method-group__label mono">
-                  <span>{String(index + 1).padStart(2, '0')}</span>
-                  {group.label}
+            projects.map((project) => (
+              <article class="entry">
+                <p class="entry-meta">
+                  <span>{project.entry.data.period}</span>
+                  <span class="entry-sep" aria-hidden="true">·</span>
+                  <span>{project.entry.data.role}</span>
+                  <span class="entry-sep" aria-hidden="true">·</span>
+                  <span>{project.entry.data.status}</span>
                 </p>
-                <ul class="tag-list tag-list--large">
-                  {group.items.map((item) => <li>{item}</li>)}
-                </ul>
-              </div>
+                <h3 class="entry-title">
+                  <a href={projectPath(lang, project.slug)}>{project.entry.data.title}</a>
+                </h3>
+                <p class="entry-summary">{project.entry.data.summary}</p>
+                <a class="link-arrow" href={projectPath(lang, project.slug)}>
+                  {c.readProject} <span aria-hidden="true">→</span>
+                </a>
+              </article>
             ))
           }
         </div>
       </div>
     </section>
 
-    <section class="section next-section">
+    <section class="section">
       <div class="container">
-        <div class="next-grid" data-reveal>
-          <p class="eyebrow">{c.nextLabel}</p>
-          <div class="next-links">
-            <a class="btn btn--primary" href={langPath(lang, 'notebook')}>
-              {c.notebookLink}
-              <Icon name="arrow-right" size={18} />
-            </a>
-            <a class="btn btn--ghost" href={langPath(lang, 'cv')}>
-              {c.cvLink}
-              <Icon name="arrow-up-right" size={18} />
-            </a>
-          </div>
+        <div class="section-head">
+          <h2 class="section-title">{c.methodsTitle}</h2>
+        </div>
+        <p class="section-lead">{c.methodsLead}</p>
+        <div class="method-groups">
+          {
+            skills.map((group) => (
+              <div class="method-group">
+                <p class="method-group__label mono">{group.label}</p>
+                <ul class="tag-list">
+                  {group.items.map((item) => <li>{item}</li>)}
+                </ul>
+              </div>
+            ))
+          }
         </div>
       </div>
     </section>

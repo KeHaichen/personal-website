@@ -1,6 +1,5 @@
 ---
-import { NAV, SITE, UI, langPath, type Lang } from '../data/site';
-import Icon from './Icon.astro';
+import { SITE, UI, type Lang } from '../data/site';
 
 interface Props {
   lang: Lang;
@@ -13,48 +12,25 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-  <div class="container footer-grid">
-    <div class="footer-lead" data-reveal>
-      <p class="eyebrow eyebrow--light">CONTACT / {isZh ? '联系' : 'Contact'}</p>
-      <h2 class="footer-title">{isZh ? '有想法，写封信。' : 'Have a question or an idea?'}</h2>
-      <a class="footer-email" href={`mailto:${SITE.email}`}>
-        {SITE.email}
-        <Icon name="arrow-up-right" size={22} />
-      </a>
+  <div class="container footer-inner">
+    <p class="footer-copy">
+      © {year} {SITE.name[lang]}
+      <span class="footer-dot" aria-hidden="true">·</span>
+      <span class="footer-updated">{ui.updated} {SITE.updated}</span>
+    </p>
+    <div class="footer-links">
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
       <button
-        class="copy-btn copy-btn--light"
+        class="footer-link-button"
         type="button"
         data-copy-email
         data-email={SITE.email}
-        data-copied-label={isZh ? '已复制' : 'Copied'}
-        data-copy-failed-label={isZh ? '复制失败，请手动复制' : 'Copy failed — please copy manually'}
+        data-copied-label={ui.copied}
+        data-copy-failed-label={ui.copyFailed}
       >
-        <Icon name="copy" size={16} />
-        <span data-copy-label>{isZh ? '复制邮箱' : 'Copy email'}</span>
+        <span data-copy-label>{ui.copyEmail}</span>
       </button>
+      <a href="#top">{ui.backToTop} <span aria-hidden="true">↑</span></a>
     </div>
-
-    <div class="footer-side">
-      <p class="footer-tagline">{ui.footerTagline}</p>
-      <nav class="footer-nav" aria-label={ui.footerPages}>
-        {
-          NAV.map((item) => (
-            <a href={langPath(lang, item.path)}>{item.label[lang]}</a>
-          ))
-        }
-      </nav>
-      <a class="footer-top-link" href="#top">
-        {ui.backToTop}
-        <Icon name="arrow-up" size={16} />
-      </a>
-    </div>
-  </div>
-
-  <div class="container footer-bottom">
-    <p>© {year} {SITE.name[lang]} · {isZh ? '研究笔记' : 'Research Notebook'}</p>
-    <p>{ui.updated} {SITE.updated}</p>
-  </div>
-  <div class="container footer-colophon">
-    <p>{ui.colophon}</p>
   </div>
 </footer>

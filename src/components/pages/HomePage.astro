@@ -1,13 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Icon from '../Icon.astro';
-import ProjectCard from '../ProjectCard.astro';
+import { RESEARCH } from '../../data/research';
 import {
   SITE,
   altPath,
   formatDate,
   langPath,
   notePath,
+  projectPath,
   tagLabel,
   type Lang,
 } from '../../data/site';
@@ -16,146 +16,67 @@ import type { LocalizedNote, LocalizedProject } from '../../lib/content';
 interface Props {
   lang: Lang;
   projects: LocalizedProject[];
-  latestNote?: LocalizedNote;
+  notes: LocalizedNote[];
 }
 
-const { lang, projects, latestNote } = Astro.props;
+const { lang, projects, notes } = Astro.props;
 const isZh = lang === 'zh';
+const research = RESEARCH[lang];
+const latestNote = notes[0];
+const homeNotes = notes.slice(0, 3);
+const homeProjects = projects.slice(0, 2);
 
 const c = isZh
   ? {
-      secondaryLang: 'en',
-      eyebrow: ['RESEARCH NOTEBOOK', 'VOL. 01', '2023—'],
-      primaryName: '可海辰',
-      secondaryName: 'Haichen Ke',
-      question: '异染色质如何起始？',
-      questionAlt: 'How does heterochromatin initiate?',
-      claim:
-        '我的研究兴趣是异染色质起始的分子机制：细胞如何在基因组中选择要沉默的区域，并把这一决定稳定地传下去。',
-      next: '2027.9 直博 · 北京协和医学院基础医学研究所 · 未来导师 马润泽老师',
-      ctaNotebook: '读研究笔记',
-      ctaCv: '查看 CV',
-      portraitAlt: '可海辰的肖像',
-      portraitName: '可海辰 / Haichen Ke',
-      heroNote: '从蛋白递送到染色质',
-      scrollLabel: '向下阅读',
-      progressLabel: '持续更新中',
-      now: {
-        label: '01 / NOW',
-        title: '现在',
-        bio:
-          '我是可海辰，中国药科大学生物制药（拔尖创新班）本科生。我的科研训练从蛋白质表达、纯化与递送系统开始；现在，我的研究兴趣是异染色质起始的分子机制——细胞如何在基因组中选择要沉默的区域，并把这一决定稳定地传下去。2027 年 9 月，我将进入北京协和医学院基础医学研究所直博，未来导师是马润泽老师。这里是我的研究笔记：记录问题、方法与尚未完成的思考。',
-        facts: [
-          {
-            label: 'CURRENTLY / 现在',
-            title: '中国药科大学 · 生物制药（拔尖创新班）',
-            detail: '本科生 · 2023.9 — 至今',
-          },
-          {
-            label: 'ASKING / 在追问',
-            title: '异染色质如何起始？',
-            detail: '位置的选择 · 沉默的建立 · 状态的继承',
-          },
-          {
-            label: 'NEXT / 接下来',
-            title: '2027.9 直博',
-            detail: '北京协和医学院基础医学研究所 · 未来导师 马润泽老师',
-          },
-        ],
-      },
-      research: {
-        label: '02 / RESEARCH',
-        title: '研究',
-        link: '全部研究',
-        lead: '从蛋白递送到染色质：两段方法训练，和一个正在靠近的问题。',
-        currentLabel: 'CURRENT DIRECTION / 当前方向',
-        currentQuestion: '异染色质如何起始？',
-        currentQuestionAlt: 'How does heterochromatin initiate?',
-        currentStatement:
-          '异染色质是基因组中被稳定沉默的区域。我想知道细胞如何识别起始的位置、如何在那里建立沉默标记，以及这一状态如何被维持和继承。',
-        currentFocus: '位置的选择 · 沉默的建立 · 状态的继承',
-        currentLink: '走进研究',
-        earlierLabel: 'EARLIER WORK / 早期工作',
-        figureAlt: '开放染色质压缩为异染色质的示意图',
-      },
-      notebook: {
-        label: '03 / NOTEBOOK',
-        title: '研究笔记',
-        link: '全部笔记',
-        lead: '公开的记录：问题、方法、阅读，以及还没有想清楚的地方。',
-        latest: 'LATEST NOTE / 最新笔记',
-        read: '阅读笔记',
-        fallback: '英文版待补，当前显示中文原文',
-      },
+      altLang: 'en',
+      mastLead: '中国药科大学 · 生物制药（拔尖创新班）',
+      mastNext: '2027.9 直博 · 北京协和医学院基础医学研究所 · 未来导师 马润泽老师',
+      name: '可海辰',
+      statement:
+        '我的研究兴趣是异染色质如何起始：细胞如何在基因组中选择要沉默的区域，并把这一决定稳定地传下去。我的训练从蛋白质表达、纯化与递送系统开始，现在想把这个方法训练带进染色质生物学。',
+      primaryCta: '阅读研究笔记',
+      ghostCta: '简历',
+      inlineResearch: '研究',
+      inlineEmail: '邮件',
+      latestMark: '最近',
+      latestMeta: latestNote ? `研究笔记 · ${formatDate(latestNote.entry.data.date, lang)}` : '研究笔记',
+      artAlt: '核小体核心颗粒的 3D 结构：组蛋白八聚体被 DNA 双链缠绕',
+      credit:
+        '核小体核心颗粒 · PDB 1KX5 · 组蛋白八聚体（象牙白）与 DNA 双链（青绿 / 陶土）· 3Dmol.js 渲染',
+      notesTitle: '近期笔记',
+      notesAll: '全部笔记',
+      readNote: '阅读笔记',
+      earlierTitle: '早期工作',
+      earlierAll: '全部研究',
+      readProject: '阅读项目',
+      fallback: '中文原文',
+      noNotes: '笔记还在写。',
     }
   : {
-      secondaryLang: 'zh-CN',
-      eyebrow: ['RESEARCH NOTEBOOK', 'VOL. 01', '2023—'],
-      primaryName: 'Haichen Ke',
-      secondaryName: '可海辰',
-      question: 'How does heterochromatin initiate?',
-      questionAlt: '异染色质如何起始？',
-      claim:
-        'My research interest is the molecular mechanisms of heterochromatin initiation: how cells choose which regions of the genome to silence, and how that decision is maintained.',
-      next: 'Sep 2027 · Direct-entry Ph.D. · IBMS, CAMS & PUMC · Future advisor: Runze Ma',
-      ctaNotebook: 'Read the notebook',
-      ctaCv: 'View CV',
-      portraitAlt: 'Portrait of Haichen Ke',
-      portraitName: 'Haichen Ke / 可海辰',
-      heroNote: 'FROM PROTEIN DELIVERY TO CHROMATIN',
-      scrollLabel: 'Read on',
-      progressLabel: 'A NOTEBOOK IN PROGRESS',
-      now: {
-        label: '01 / NOW',
-        title: 'Now',
-        bio:
-          'I am Haichen Ke, an undergraduate in Biopharmaceuticals (Top-notch Innovation Class) at China Pharmaceutical University. My training began with protein expression, purification, and delivery systems; my research interest is now the molecular mechanisms of heterochromatin initiation—how cells choose which regions of the genome to silence and how that decision is maintained. In September 2027, I will begin my direct-entry Ph.D. at the Institute of Basic Medical Sciences, Chinese Academy of Medical Sciences & Peking Union Medical College (IBMS, CAMS & PUMC), with Runze Ma as my future advisor. This is my research notebook: a record of questions, methods, and unfinished thoughts.',
-        facts: [
-          {
-            label: 'CURRENTLY',
-            title: 'China Pharmaceutical University · Biopharmaceuticals (Top-notch Innovation Class)',
-            detail: 'Undergraduate · 2023.9 — present',
-          },
-          {
-            label: 'ASKING',
-            title: 'How does heterochromatin initiate?',
-            detail: 'Where it begins · how silencing is written · how it is inherited',
-          },
-          {
-            label: 'NEXT',
-            title: 'Direct-entry Ph.D., Sep 2027',
-            detail: 'Institute of Basic Medical Sciences, CAMS & PUMC · Future advisor: Runze Ma',
-          },
-        ],
-      },
-      research: {
-        label: '02 / RESEARCH',
-        title: 'Research',
-        link: 'All research',
-        lead: 'From protein delivery to chromatin: two sets of methods, and one question I am moving toward.',
-        currentLabel: 'CURRENT DIRECTION',
-        currentQuestion: 'How does heterochromatin initiate?',
-        currentQuestionAlt: '异染色质如何起始？',
-        currentStatement:
-          'Heterochromatin is the stably silenced part of the genome. I want to understand how cells recognize where it initiates, how silencing marks are established there, and how that state is maintained and inherited.',
-        currentFocus: 'Where it begins · how silencing is written · how it is inherited',
-        currentLink: 'Explore research',
-        earlierLabel: 'EARLIER WORK',
-        figureAlt: 'Schematic of open chromatin compacting into heterochromatin',
-      },
-      notebook: {
-        label: '03 / NOTEBOOK',
-        title: 'Notebook',
-        link: 'All notes',
-        lead: 'Notes kept in public: questions, methods, reading, and things not yet worked out.',
-        latest: 'LATEST NOTE',
-        read: 'Read note',
-        fallback: 'English version pending — showing the Chinese original',
-      },
+      altLang: 'zh-CN',
+      mastLead: 'China Pharmaceutical University · Biopharmaceuticals (Top-notch Innovation Class)',
+      mastNext: 'Direct-entry Ph.D. (Sep 2027) · IBMS, CAMS & PUMC · Future advisor: Runze Ma',
+      name: 'Haichen Ke',
+      statement:
+        'My research interest is how heterochromatin initiates: how cells choose which regions of the genome to silence, and how that decision is maintained. My training began with protein expression, purification, and delivery systems; I now want to bring that training into chromatin biology.',
+      primaryCta: 'Read the notebook',
+      ghostCta: 'CV',
+      inlineResearch: 'Research',
+      inlineEmail: 'Email',
+      latestMark: 'Latest',
+      latestMeta: latestNote ? `Notebook · ${formatDate(latestNote.entry.data.date, lang)}` : 'Notebook',
+      artAlt: '3D structure of a nucleosome core particle: a histone octamer wrapped by DNA',
+      credit:
+        'Nucleosome core particle · PDB 1KX5 · histone octamer (ivory) and DNA (teal / terracotta) · rendered with 3Dmol.js',
+      notesTitle: 'Recent notes',
+      notesAll: 'All notes',
+      readNote: 'Read note',
+      earlierTitle: 'Earlier work',
+      earlierAll: 'All research',
+      readProject: 'Read project',
+      fallback: 'Chinese original',
+      noNotes: 'Notes are still being written.',
     };
-
-const profileFacts = c.now.facts;
-const latestTags = latestNote ? latestNote.entry.data.tags : [];
 ---
 
 <BaseLayout
@@ -167,195 +88,146 @@ const latestTags = latestNote ? latestNote.entry.data.tags : [];
 >
   <div class="page-home">
     <section class="hero">
-      <div class="container hero-grid">
+      <div class="hero-art-wrap">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset={SITE.heroArt.dark} type="image/webp" />
+          <img
+            class="hero-art"
+            src={SITE.heroArt.light}
+            alt={c.artAlt}
+            width="1204"
+            height="1442"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
+      </div>
+
+      <div class="container hero-inner">
         <div class="hero-copy">
-          <p class="hero-eyebrow mono">
-            <span>{c.eyebrow[0]}</span>
-            <span class="hero-eyebrow__dot" aria-hidden="true"></span>
-            <span>{c.eyebrow[1]}</span>
-            <span class="hero-eyebrow__dot" aria-hidden="true"></span>
-            <span>{c.eyebrow[2]}</span>
+          <p class="hero-mast">
+            <span class="hero-mast__lead">{c.mastLead}</span>
+            <span class="hero-mast__next">{c.mastNext}</span>
           </p>
 
-          <h1 class="hero-title">
-            <span class="hero-name hero-name--primary">{c.primaryName}</span>
-            <span class="hero-name hero-name--secondary" lang={c.secondaryLang}>{c.secondaryName}</span>
-          </h1>
-
-          <div class="hero-question">
-            <p class="hero-question__primary">{c.question}</p>
-            <p class="hero-question__secondary" lang={c.secondaryLang}>{c.questionAlt}</p>
-          </div>
-
-          <p class="hero-claim">{c.claim}</p>
-          <p class="hero-next">{c.next}</p>
+          <h1 class="hero-name">{c.name}</h1>
+          <p class="hero-statement">{c.statement}</p>
 
           <div class="hero-actions">
-            <a class="btn btn--primary" href={langPath(lang, 'notebook')}>
-              {c.ctaNotebook}
-              <Icon name="arrow-right" size={18} />
-            </a>
-            <a class="btn btn--ghost" href={langPath(lang, 'cv')}>
-              {c.ctaCv}
-              <Icon name="arrow-up-right" size={18} />
-            </a>
+            <a class="btn btn-primary" href={langPath(lang, 'notebook')}>{c.primaryCta}</a>
+            <a class="btn btn-ghost" href={langPath(lang, 'cv')}>{c.ghostCta}</a>
+            <span class="inline-links">
+              <a href={langPath(lang, 'research')}>{c.inlineResearch}</a>
+              <a href={`mailto:${SITE.email}`}>{c.inlineEmail}</a>
+            </span>
           </div>
-        </div>
 
-        <div class="hero-visual">
-          <figure class="hero-portrait">
-            <div class="hero-portrait__frame">
-              <img
-                src={SITE.portrait}
-                alt={c.portraitAlt}
-                width="1280"
-                height="1600"
-                loading="eager"
-                fetchpriority="high"
-                decoding="async"
-              />
-              <span class="hero-portrait__tag mono" aria-hidden="true">VOL. 01</span>
-              <span class="hero-portrait__cross" aria-hidden="true">+</span>
-            </div>
-            <figcaption class="hero-portrait__caption">
-              <span>{c.portraitName}</span>
-              <span class="mono">2026</span>
-            </figcaption>
-          </figure>
-          <p class="hero-note mono">{c.heroNote}</p>
+          {
+            latestNote && (
+              <p class="hero-latest">
+                <span class="latest-mark">{c.latestMark}</span>
+                <span class="latest-meta">{c.latestMeta}</span>
+                <a href={notePath(lang, latestNote.slug)}>{latestNote.entry.data.title}</a>
+              </p>
+            )
+          }
         </div>
       </div>
 
-      <div class="container hero-foot">
-        <a class="hero-scroll mono" href="#now">
-          <span>{c.scrollLabel}</span>
-          <span class="hero-scroll__line" aria-hidden="true"></span>
-          <Icon name="arrow-down" size={16} />
-        </a>
-        <p class="hero-progress mono">{c.progressLabel}</p>
+      <div class="container hero-credit">
+        <p>{c.credit}</p>
       </div>
     </section>
 
-    <section class="section now" id="now">
-      <div class="container now-grid">
-        <div class="now-head" data-reveal>
-          <p class="eyebrow">{c.now.label}</p>
-          <h2 class="section-title">{c.now.title}</h2>
+    <section class="section research-section">
+      <div class="container research-feature">
+        <div class="research-feature__head">
+          <h2>{research.title}</h2>
+          <p class="research-feature__alt" lang={c.altLang}>{research.alt}</p>
         </div>
-        <div class="now-body">
-          <p class="now-bio" data-reveal>{c.now.bio}</p>
-          <div class="now-facts" data-reveal>
-            {
-              profileFacts.map((fact, index) => (
-                <div class="fact">
-                  <p class="fact__label mono">
-                    <span class="fact__index">{String(index + 1).padStart(2, '0')}</span>
-                    {fact.label}
-                  </p>
-                  <p class="fact__title">{fact.title}</p>
-                  <p class="fact__detail">{fact.detail}</p>
-                </div>
-              ))
-            }
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section research-home">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <div>
-            <p class="eyebrow">{c.research.label}</p>
-            <h2 class="section-title">{c.research.title}</h2>
-          </div>
-          <a class="section-link" href={langPath(lang, 'research')}>
-            {c.research.link}
-            <Icon name="arrow-right" size={18} />
+        <div class="research-feature__body">
+          <p>{research.p1}</p>
+          <p>{research.p2}</p>
+          <a class="link-arrow" href={langPath(lang, 'research')}>
+            {research.link} <span aria-hidden="true">→</span>
           </a>
         </div>
-
-        <p class="section-lead" data-reveal>{c.research.lead}</p>
-
-        <div class="current-card" data-reveal>
-          <div class="current-card__copy">
-            <p class="eyebrow eyebrow--light">{c.research.currentLabel}</p>
-            <h3 class="current-card__question">{c.research.currentQuestion}</h3>
-            <p class="current-card__alt" lang={c.secondaryLang}>{c.research.currentQuestionAlt}</p>
-            <p class="current-card__statement">{c.research.currentStatement}</p>
-            <p class="current-card__focus mono">{c.research.currentFocus}</p>
-            <a class="text-link text-link--light" href={langPath(lang, 'research')}>
-              {c.research.currentLink}
-              <Icon name="arrow-right" size={18} />
-            </a>
-          </div>
-          <div class="current-card__figure">
-            <img
-              src="/images/figures/heterochromatin.svg"
-              alt={c.research.figureAlt}
-              width="900"
-              height="510"
-              decoding="async"
-            />
-          </div>
-        </div>
-
-        <div class="earlier">
-          <div class="subhead" data-reveal>
-            <p class="eyebrow">{c.research.earlierLabel}</p>
-            <span class="subhead__rule" aria-hidden="true"></span>
-          </div>
-          <div class="project-grid">
-            {projects.slice(0, 2).map((project) => <ProjectCard project={project} lang={lang} />)}
-          </div>
-        </div>
       </div>
     </section>
 
-    <section class="section notebook-home">
+    <section class="section">
       <div class="container">
-        <div class="section-head" data-reveal>
-          <div>
-            <p class="eyebrow">{c.notebook.label}</p>
-            <h2 class="section-title">{c.notebook.title}</h2>
-          </div>
-          <a class="section-link" href={langPath(lang, 'notebook')}>
-            {c.notebook.link}
-            <Icon name="arrow-right" size={18} />
+        <div class="section-head">
+          <h2 class="section-title">{c.notesTitle}</h2>
+          <a class="section-more" href={langPath(lang, 'notebook')}>
+            {c.notesAll} <span aria-hidden="true">→</span>
           </a>
         </div>
-
-        <p class="section-lead" data-reveal>{c.notebook.lead}</p>
 
         {
-          latestNote ? (
-            <a class="latest-note" href={notePath(lang, latestNote.slug)} data-reveal>
-              <div class="latest-note__meta">
-                <span class="mono">{c.notebook.latest}</span>
-                <span class="mono">{formatDate(latestNote.entry.data.date, lang)}</span>
-              </div>
-              <div class="latest-note__body">
-                <div>
-                  <div class="tag-row">
-                    {latestTags.map((tag) => <span class="tag">{tagLabel(tag, lang)}</span>)}
-                    {latestNote.fallback && <span class="tag tag--muted">{isZh ? '中文原文' : 'Chinese original'}</span>}
-                  </div>
-                  <h3 class="latest-note__title">{latestNote.entry.data.title}</h3>
-                  <p class="latest-note__summary">{latestNote.entry.data.summary}</p>
-                  <span class="latest-note__cta">
-                    {c.notebook.read}
-                    <Icon name="arrow-right" size={18} />
-                  </span>
-                </div>
-                <span class="latest-note__arrow" aria-hidden="true">
-                  <Icon name="arrow-up-right" size={30} />
-                </span>
-              </div>
-            </a>
+          homeNotes.length > 0 ? (
+            <div class="entry-list">
+              {homeNotes.map((note) => (
+                <article class="entry">
+                  <p class="entry-meta">
+                    <span>{formatDate(note.entry.data.date, lang)}</span>
+                    <span class="entry-sep" aria-hidden="true">·</span>
+                    <span>{note.entry.data.tags.map((tag) => tagLabel(tag, lang)).join(' / ')}</span>
+                    {note.fallback && (
+                      <>
+                        <span class="entry-sep" aria-hidden="true">·</span>
+                        <span>{c.fallback}</span>
+                      </>
+                    )}
+                  </p>
+                  <h3 class="entry-title">
+                    <a href={notePath(lang, note.slug)}>{note.entry.data.title}</a>
+                  </h3>
+                  <p class="entry-summary">{note.entry.data.summary}</p>
+                  <a class="link-arrow" href={notePath(lang, note.slug)}>
+                    {c.readNote} <span aria-hidden="true">→</span>
+                  </a>
+                </article>
+              ))}
+            </div>
           ) : (
-            <p class="empty-note">{c.notebook.lead}</p>
+            <p class="empty-copy">{c.noNotes}</p>
           )
         }
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">{c.earlierTitle}</h2>
+          <a class="section-more" href={langPath(lang, 'research')}>
+            {c.earlierAll} <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="entry-list">
+          {
+            homeProjects.map((project) => (
+              <article class="entry">
+                <p class="entry-meta">
+                  <span>{project.entry.data.period}</span>
+                  <span class="entry-sep" aria-hidden="true">·</span>
+                  <span>{project.entry.data.role}</span>
+                  <span class="entry-sep" aria-hidden="true">·</span>
+                  <span>{project.entry.data.status}</span>
+                </p>
+                <h3 class="entry-title">
+                  <a href={projectPath(lang, project.slug)}>{project.entry.data.title}</a>
+                </h3>
+                <p class="entry-summary">{project.entry.data.summary}</p>
+                <a class="link-arrow" href={projectPath(lang, project.slug)}>
+                  {c.readProject} <span aria-hidden="true">→</span>
+                </a>
+              </article>
+            ))
+          }
+        </div>
       </div>
     </section>
   </div>

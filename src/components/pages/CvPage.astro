@@ -1,11 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Icon from '../Icon.astro';
 import { CV } from '../../data/cv';
 import {
   SITE,
   altPath,
-  langPath,
   projectPath,
   type Lang,
 } from '../../data/site';
@@ -23,7 +21,6 @@ const cv = CV[lang];
 const c = isZh
   ? {
       pageTitle: '简历 — 可海辰 · 研究笔记',
-      kicker: 'CURRICULUM VITAE / 简历',
       title: '简历',
       lead: '一份持续更新的记录：教育、科研训练、荣誉与方法。',
       downloadLabel: '下载 PDF',
@@ -32,6 +29,7 @@ const c = isZh
       updated: '更新于',
       profile: '简介',
       researchInterest: '研究兴趣',
+      portraitAlt: '可海辰的肖像',
       sections: {
         education: { en: 'Education', zh: '教育' },
         next: { en: 'Next', zh: '下一步' },
@@ -53,7 +51,6 @@ const c = isZh
     }
   : {
       pageTitle: 'CV — Haichen Ke · Research Notebook',
-      kicker: 'CURRICULUM VITAE',
       title: 'CV',
       lead: 'A record in progress: education, research training, honors, and methods.',
       downloadLabel: 'Download PDF',
@@ -62,6 +59,7 @@ const c = isZh
       updated: 'Updated',
       profile: 'Profile',
       researchInterest: 'Research interest',
+      portraitAlt: 'Portrait of Haichen Ke',
       sections: {
         education: { en: 'Education', zh: '' },
         next: { en: 'Next', zh: '' },
@@ -91,37 +89,31 @@ const c = isZh
   bodyClass="cv-page"
 >
   <div class="page-cv">
-    <header class="page-head cv-head">
-      <div class="container cv-head__inner">
-        <div data-reveal>
-          <p class="eyebrow">{c.kicker}</p>
+    <header class="page-head">
+      <div class="container page-head__row">
+        <div>
           <h1 class="page-title">{c.title}</h1>
-          <p class="page-lead">{c.lead}</p>
+          <p class="page-sub">{c.lead}</p>
         </div>
-        <div class="cv-downloads" data-reveal>
-          <p class="eyebrow">{c.downloadLabel}</p>
+        <div class="cv-downloads">
           <div class="cv-downloads__buttons">
             {
               isZh ? (
                 <>
-                  <a class="btn btn--primary" href={SITE.cv.zh} download>
-                    {c.zhPdf}
-                    <Icon name="download" size={18} />
+                  <a class="btn btn-primary" href={SITE.cv.zh} download>
+                    {c.zhPdf} <span aria-hidden="true">↓</span>
                   </a>
-                  <a class="btn btn--ghost" href={SITE.cv.en} download>
-                    {c.enPdf}
-                    <Icon name="download" size={18} />
+                  <a class="btn btn-ghost" href={SITE.cv.en} download>
+                    {c.enPdf} <span aria-hidden="true">↓</span>
                   </a>
                 </>
               ) : (
                 <>
-                  <a class="btn btn--primary" href={SITE.cv.en} download>
-                    {c.enPdf}
-                    <Icon name="download" size={18} />
+                  <a class="btn btn-primary" href={SITE.cv.en} download>
+                    {c.enPdf} <span aria-hidden="true">↓</span>
                   </a>
-                  <a class="btn btn--ghost" href={SITE.cv.zh} download>
-                    {c.zhPdf}
-                    <Icon name="download" size={18} />
+                  <a class="btn btn-ghost" href={SITE.cv.zh} download>
+                    {c.zhPdf} <span aria-hidden="true">↓</span>
                   </a>
                 </>
               )
@@ -133,25 +125,30 @@ const c = isZh
     </header>
 
     <div class="container cv-sheet-wrap">
-      <article class="cv-sheet" data-reveal>
-        <header class="cv-sheet__head">
-          <div>
-            <p class="cv-sheet__name">
+      <article class="cv-sheet">
+        <header class="cv-head">
+          <div class="cv-head__main">
+            <p class="cv-name">
               {cv.name}
-              <span class="cv-sheet__name-alt" lang={isZh ? 'en' : 'zh-CN'}>
+              <span class="cv-name-alt" lang={isZh ? 'en' : 'zh-CN'}>
                 {isZh ? 'Haichen Ke' : '可海辰'}
               </span>
             </p>
-            <p class="cv-sheet__role">{cv.role}</p>
+            <p class="cv-role">{cv.role}</p>
+            <p class="cv-contact"><a href={`mailto:${cv.email}`}>{cv.email}</a></p>
           </div>
-          <div class="cv-sheet__contact">
-            <a href={`mailto:${cv.email}`}>{cv.email}</a>
-            <span class="mono">{c.updatedShort} {cv.lastUpdated}</span>
-          </div>
+          <figure class="cv-portrait">
+            <img
+              src={SITE.portrait}
+              alt={c.portraitAlt}
+              width="1280"
+              height="1600"
+              decoding="async"
+            />
+          </figure>
         </header>
 
         <div class="cv-profile">
-          <p class="cv-kicker mono">{c.profile}</p>
           <p class="cv-profile__text">{cv.profile}</p>
           <p class="cv-profile__interest">
             <span class="cv-mini mono">{c.researchInterest}</span>
@@ -161,7 +158,6 @@ const c = isZh
 
         <section class="cv-block">
           <div class="cv-block__label">
-            <p class="mono">01</p>
             <h2>{c.sections.education.en}</h2>
             {c.sections.education.zh && <p lang="zh-CN">{c.sections.education.zh}</p>}
           </div>
@@ -203,7 +199,6 @@ const c = isZh
 
         <section class="cv-block">
           <div class="cv-block__label">
-            <p class="mono">02</p>
             <h2>{c.sections.next.en}</h2>
             {c.sections.next.zh && <p lang="zh-CN">{c.sections.next.zh}</p>}
           </div>
@@ -234,7 +229,6 @@ const c = isZh
 
         <section class="cv-block">
           <div class="cv-block__label">
-            <p class="mono">03</p>
             <h2>{c.sections.research.en}</h2>
             {c.sections.research.zh && <p lang="zh-CN">{c.sections.research.zh}</p>}
           </div>
@@ -251,8 +245,7 @@ const c = isZh
                   </p>
                   <p class="cv-research__summary">{project.entry.data.summary}</p>
                   <a class="cv-research__link screen-only" href={projectPath(lang, project.slug)}>
-                    {c.readProject}
-                    <Icon name="arrow-right" size={16} />
+                    {c.readProject} <span aria-hidden="true">→</span>
                   </a>
                 </div>
               ))
@@ -262,7 +255,6 @@ const c = isZh
 
         <section class="cv-block">
           <div class="cv-block__label">
-            <p class="mono">04</p>
             <h2>{c.sections.honors.en}</h2>
             {c.sections.honors.zh && <p lang="zh-CN">{c.sections.honors.zh}</p>}
           </div>
@@ -284,7 +276,6 @@ const c = isZh
 
         <section class="cv-block">
           <div class="cv-block__label">
-            <p class="mono">05</p>
             <h2>{c.sections.methods.en}</h2>
             {c.sections.methods.zh && <p lang="zh-CN">{c.sections.methods.zh}</p>}
           </div>

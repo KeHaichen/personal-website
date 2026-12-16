@@ -7,7 +7,7 @@ context: "Research project"
 status: "Ongoing"
 order: 3
 # Replace with a figure under public/images/figures/; existing figure used as placeholder
-figure: "/images/figures/heterochromatin.svg"
+figure: "/images/figures/ferritin.svg"
 figureAlt: "Accessible description of the figure"
 figureCaption: "FIG. 3 — Figure caption."
 methods:

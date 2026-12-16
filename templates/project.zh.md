@@ -7,7 +7,7 @@ context: "科研项目"
 status: "进行中"
 order: 3
 # 替换为 public/images/figures/ 下的图版；当前先用已有图版占位
-figure: "/images/figures/heterochromatin.svg"
+figure: "/images/figures/ferritin.svg"
 figureAlt: "图版的无障碍说明"
 figureCaption: "FIG. 3 — 图版说明。"
 methods:

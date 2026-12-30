@@ -12,7 +12,8 @@
     "astro": "astro",
     "cv:pdf": "node scripts/export-cv-pdfs.mjs",
     "previews": "node scripts/capture-previews.mjs",
-    "qa": "node scripts/qa.mjs"
+    "qa": "node scripts/qa.mjs",
+    "deploy:netlify": "node scripts/deploy-netlify.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.2",

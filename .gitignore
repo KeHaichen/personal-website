@@ -5,6 +5,7 @@ dist/
 
 # local preview artefacts
 .preview/
+.netlify/
 
 # raw source assets (kept locally; web-ready derivatives live in public/)
 个人简历原稿.docx

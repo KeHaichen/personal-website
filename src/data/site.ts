@@ -1,15 +1,25 @@
 export type Lang = 'zh' | 'en';
 
+// Astro's `base` (configured in astro.config.mjs) is `/personal-website` for
+// the GitHub Pages project site. Keep every root-relative URL behind withBase()
+// so the same build also works if the site is later moved to a user site.
+const BASE_WITHOUT_TRAILING_SLASH = String(import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+
+export function withBase(path: string): string {
+  if (!path.startsWith('/')) return path;
+  return `${BASE_WITHOUT_TRAILING_SLASH}${path}`;
+}
+
 export const SITE = {
   email: '2742017488@qq.com',
-  portrait: '/images/portrait.webp',
+  portrait: withBase('/images/portrait.webp'),
   heroArt: {
-    light: '/images/hero-nucleosome-light.webp',
-    dark: '/images/hero-nucleosome-dark.webp',
+    light: withBase('/images/hero-nucleosome-light.webp'),
+    dark: withBase('/images/hero-nucleosome-dark.webp'),
   },
   cv: {
-    zh: '/cv/Haichen-Ke-CV-zh.pdf',
-    en: '/cv/Haichen-Ke-CV-en.pdf',
+    zh: withBase('/cv/Haichen-Ke-CV-zh.pdf'),
+    en: withBase('/cv/Haichen-Ke-CV-en.pdf'),
   },
   updated: '2026.12',
   title: {
@@ -68,8 +78,8 @@ export const UI = {
 
 export function langPath(lang: Lang, path = ''): string {
   const clean = path.replace(/^\/+|\/+$/g, '');
-  if (lang === 'zh') return clean ? `/${clean}/` : '/';
-  return clean ? `/en/${clean}/` : '/en/';
+  if (lang === 'zh') return withBase(clean ? `/${clean}/` : '/');
+  return withBase(clean ? `/en/${clean}/` : '/en/');
 }
 
 export function altPath(lang: Lang, path = ''): string {

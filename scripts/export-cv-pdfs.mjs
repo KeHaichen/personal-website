@@ -17,10 +17,12 @@ import { mkdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
 import puppeteer from 'puppeteer-core';
+import { SITE_BASE } from '../site.config.mjs';
 
 const ROOT = path.resolve('.');
 const DIST = path.join(ROOT, 'dist');
 const OUT_DIR = path.join(ROOT, 'public', 'cv');
+const BASE = SITE_BASE.replace(/\/$/, '');
 const CHROME =
   process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 
@@ -46,6 +48,9 @@ function startStaticServer() {
     try {
       const url = new URL(request.url ?? '/', 'http://127.0.0.1');
       let relative = decodeURIComponent(url.pathname);
+      if (BASE && (relative === BASE || relative.startsWith(`${BASE}/`))) {
+        relative = relative.slice(BASE.length) || '/';
+      }
       if (relative.endsWith('/')) relative += 'index.html';
       const filePath = path.resolve(DIST, `.${relative}`);
       if (!filePath.startsWith(DIST + path.sep) && filePath !== DIST) {
@@ -83,8 +88,8 @@ async function main() {
 
   try {
     const targets = [
-      { page: '/cv/', file: 'Haichen-Ke-CV-zh.pdf' },
-      { page: '/en/cv/', file: 'Haichen-Ke-CV-en.pdf' },
+      { page: `${BASE}/cv/`, file: 'Haichen-Ke-CV-zh.pdf' },
+      { page: `${BASE}/en/cv/`, file: 'Haichen-Ke-CV-en.pdf' },
     ];
 
     for (const target of targets) {

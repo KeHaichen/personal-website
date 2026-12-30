@@ -1,13 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { SITE, langPath } from '../../data/site';
+import { SITE, altPath, langPath } from '../../data/site';
 ---
 
 <BaseLayout
   lang="zh"
   title={`404 — ${SITE.title.zh}`}
   description="这一页不在研究笔记里。 / This page is not in the notebook."
-  altHref="/en/"
+  altHref={altPath('zh')}
   noindex
 >
   <section class="not-found">

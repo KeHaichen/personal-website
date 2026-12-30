@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { SITE, altPath, langPath, projectPath, type Lang } from '../../data/site';
+import { SITE, altPath, langPath, projectPath, withBase, type Lang } from '../../data/site';
 import type { LocalizedProject } from '../../lib/content';
 
 interface Props {
@@ -74,7 +74,7 @@ const metaValues = [data.period, data.role, data.context, data.status];
     <div class="container project-figure-wrap">
       <figure class="project-figure">
         <img
-          src={data.figure}
+          src={withBase(data.figure)}
           alt={data.figureAlt}
           width="900"
           height="560"

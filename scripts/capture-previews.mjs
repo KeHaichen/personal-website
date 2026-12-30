@@ -13,10 +13,11 @@ import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
 import puppeteer from 'puppeteer-core';
+import { SITE_BASE } from '../site.config.mjs';
 
 const CHROME =
   process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
-const BASE = process.env.PREVIEW_URL || 'http://127.0.0.1:4321';
+const BASE = process.env.PREVIEW_URL || `http://127.0.0.1:4321${SITE_BASE}`;
 const OUT = path.resolve('.preview');
 
 const desktop = { width: 1440, height: 900, dpr: 1, mobile: false, fullPage: true };

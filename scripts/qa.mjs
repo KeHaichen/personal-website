@@ -10,10 +10,15 @@
  */
 import process from 'node:process';
 import puppeteer from 'puppeteer-core';
+import { SITE_BASE } from '../site.config.mjs';
 
 const CHROME =
   process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
-const BASE = process.env.PREVIEW_URL || 'http://127.0.0.1:4321';
+const BASE = process.env.PREVIEW_URL || `http://127.0.0.1:4321${SITE_BASE}`;
+const ORIGIN = new URL(BASE).origin;
+const BASE_PATH = new URL(BASE).pathname.replace(/\/$/, '');
+const SITE_ROOT = `${ORIGIN}${BASE_PATH}`;
+const HOME_PATH = BASE_PATH ? `${BASE_PATH}/` : '/';
 
 const checks = [];
 function check(name, ok, detail = '') {
@@ -46,7 +51,7 @@ async function main() {
     args: ['--no-sandbox', '--disable-gpu'],
   });
   const context = browser.defaultBrowserContext();
-  await context.overridePermissions(BASE, ['clipboard-read', 'clipboard-write']);
+  await context.overridePermissions(ORIGIN, ['clipboard-read', 'clipboard-write']);
 
   const internalLinks = new Set();
   const imageIssues = [];
@@ -99,7 +104,7 @@ async function main() {
   const broken = [];
   for (const href of [...internalLinks].sort()) {
     try {
-      const response = await fetch(`${BASE}${href}`, { redirect: 'manual' });
+      const response = await fetch(`${ORIGIN}${href}`, { redirect: 'manual' });
       if (response.status >= 400) broken.push(`${href} (${response.status})`);
     } catch (error) {
       broken.push(`${href} (${error.message})`);
@@ -109,7 +114,7 @@ async function main() {
 
   // CV PDF downloads.
   for (const pdf of ['/cv/Haichen-Ke-CV-zh.pdf', '/cv/Haichen-Ke-CV-en.pdf']) {
-    const response = await fetch(`${BASE}${pdf}`);
+    const response = await fetch(`${SITE_ROOT}${pdf}`);
     const buffer = await response.arrayBuffer();
     const contentType = response.headers.get('content-type') || '';
     check(
@@ -164,10 +169,11 @@ async function main() {
     const page = await browser.newPage();
     await page.goto(`${BASE}/`, { waitUntil: 'networkidle0' });
     const href = await page.$eval('a[hreflang="en"]', (anchor) => anchor.getAttribute('href'));
-    check('language switch points to /en/', href === '/en/', String(href));
+    const expectedEn = `${BASE_PATH}/en/`;
+    check(`language switch points to ${expectedEn}`, href === expectedEn, String(href));
     await page.goto(`${BASE}/en/`, { waitUntil: 'networkidle0' });
     const backHref = await page.$eval('a[hreflang="zh-CN"]', (anchor) => anchor.getAttribute('href'));
-    check('language switch returns to /', backHref === '/', String(backHref));
+    check(`language switch returns to ${HOME_PATH}`, backHref === HOME_PATH, String(backHref));
     await page.close();
   }
 

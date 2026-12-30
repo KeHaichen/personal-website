@@ -3,8 +3,10 @@
 一份公开的、会持续生长的研究笔记：问题、方法、阅读，以及尚未完成的思考。  
 A public notebook of questions, methods, and unfinished thoughts.
 
-- 中文站点：`/`
-- English site：`/en/`
+- 线上站点：**https://kehaichen.github.io/personal-website/**
+- 中文站点：`https://kehaichen.github.io/personal-website/`
+- English site：`https://kehaichen.github.io/personal-website/en/`
+- 源码仓库：**https://github.com/KeHaichen/personal-website**
 - 技术栈：Astro 7 + Markdown 内容集合，静态输出，无后端、无数据库、无统计追踪。
 - 设计：参考 [menghaowei.github.io/mhw](https://menghaowei.github.io/mhw/) 的极简科学主页风格——白底、墨黑、青绿、窄版心、衬线标题与无衬线正文；首页用自行渲染的 3D 核小体主视觉，支持自动深浅色；个人照片只出现在 CV 页面与 PDF 中。
 
@@ -14,13 +16,15 @@ A public notebook of questions, methods, and unfinished thoughts.
 
 ```bash
 pnpm install
-pnpm dev        # 本地预览，默认 http://localhost:4321
+pnpm dev        # 本地开发，默认 http://localhost:4321/personal-website/
 pnpm build      # 构建到 dist/
-pnpm preview    # 预览构建结果
+pnpm preview    # 预览构建结果，默认 http://localhost:4321/personal-website/
 pnpm cv:pdf     # 重新生成中英文 CV PDF（先执行 pnpm build）
 pnpm qa         # 行为检查（需先启动本地服务，如 pnpm preview）
 pnpm previews   # 生成桌面/移动端/浅色/深色截图到 .preview/（需本地服务）
 ```
+
+> 站点部署在项目子路径 `/personal-website/` 下；本地访问根路径 `/` 返回 404 是正常现象，请带上 `/personal-website/` 前缀。
 
 > 本机若没有全局 Node / pnpm，可使用 DSH 自带的运行环境；也可以按 Node.js 与 pnpm 官方说明安装。  
 > 当前机器上 Git 安装在 `C:\Users\KE\AppData\Local\Programs\PortableGit\cmd`，已加入用户 PATH；新开的终端可直接使用 `git`。
@@ -39,6 +43,8 @@ pnpm previews   # 生成桌面/移动端/浅色/深色截图到 .preview/（需�
 
 导航只保留：首页 / 研究 / 研究笔记 / 简历。联系邮箱在页脚和 CV 页；不单独做 About、Contact。
 首页结构为：Hero（3D 核小体主视觉 + 身份 + 研究陈述 + 入口）→ 研究问题 → 近期笔记 → 早期工作 → 极简页脚。原“现在”三栏与完整个人简介不再单独占用首页，身份与去向信息放在 Hero，完整简介与经历在 CV。
+
+> 上表为站内路径。线上完整地址需加前缀 `https://kehaichen.github.io/personal-website`；例如研究页为 `https://kehaichen.github.io/personal-website/research/`。
 
 ## 如何添加一篇研究笔记
 
@@ -109,6 +115,7 @@ pnpm cv:pdf
 - 研究笔记：`src/components/pages/NotebookPage.astro`
 - 简历页（CV）：`src/components/pages/CvPage.astro`
 - 导航、邮箱、主视觉路径、颜色常量：`src/data/site.ts`
+- 线上域名 / 仓库 / 子路径：`site.config.mjs`
 - 全局视觉、响应式、深色模式与打印样式：`src/styles/global.css`
 
 ## 图片与图版
@@ -126,26 +133,28 @@ pnpm cv:pdf
   - 展示于项目详情页；项目列表不显示图片。
 - **favicon**：`public/favicon.svg`，由 `scripts/generate_figures.py` 生成。
 
-## Git 与后续上线
+## 部署与更新
 
-当前是本地 Git 仓库，`main` 分支。还没有关联 GitHub 远端。旧版纸感设计保存在提交 `8daf63b`；本次极简科学主页改版另行提交，可随时对比或回退。
+站点已经部署到 **GitHub Pages**：
 
-等有 GitHub 账号后：
+- 仓库：<https://github.com/KeHaichen/personal-website>
+- 访问地址：<https://kehaichen.github.io/personal-website/>
+- 部署方式：GitHub Actions（`.github/workflows/deploy.yml`），每次推送到 `main` 自动构建并发布。
+- Pages 设置：仓库 Settings → Pages → Source 选择 **GitHub Actions**。
+- 项目访问路径由 `site.config.mjs` 中的 `SITE_ORIGIN` / `SITE_REPO` / `SITE_BASE` 控制；`astro.config.mjs` 读取它，所有站内链接与图片通过 `withBase()` 加上 `/personal-website/` 前缀。如果以后仓库改名、迁移到用户主页仓库或绑定自定义域名，只需修改 `site.config.mjs` 并同步 Pages 设置。
+- 旧版纸感设计保存在提交 `8daf63b`；本次极简科学主页改版在后续提交中，可随时对比或回退。
+
+本地开发 / 预览：
 
 ```bash
-# 在 GitHub 新建空仓库后
-git remote add origin <your-repo-url>
-git push -u origin main
+pnpm dev      # http://localhost:4321/personal-website/
+pnpm preview  # 先 pnpm build，再访问 http://localhost:4321/personal-website/
 ```
 
-建议二选一：
+> 本地预览根路径 `/` 会返回 404，这是项目子路径部署的正常行为。
+> 第一次部署或 Actions 失败时，在仓库 Actions 页查看 “Deploy to GitHub Pages” 日志；也可以在本地运行 `pnpm build` 后检查 `dist/` 里的 `_astro`、`images`、`cv` 目录是否完整。
 
-1. **用户主页仓库**：仓库名 `<username>.github.io`，站点直接在根路径上线；在仓库设置中开启 GitHub Pages。
-2. **Cloudflare Pages**：连接 GitHub 仓库，构建命令 `pnpm build`，输出目录 `dist`。
-
-如果使用 `https://<username>.github.io/<repo>/` 这种项目子路径，还需要在 `astro.config.mjs` 中设置 `base` 并调整站内链接；本项目当前的站内链接按根路径 `/` 编写，因此优先使用用户主页仓库或绑定自定义域名。
-
-上线前建议加一个自定义域名，并为国内访问评估托管线路。
+以后如需自定义域名，在仓库 Settings → Pages → Custom domain 填域名，再修改 `site.config.mjs` 的 `SITE_ORIGIN` / `SITE_REPO` / `SITE_BASE` 并重新部署；并为国内访问评估托管线路。
 
 ## 原始素材与隐私
 
@@ -156,7 +165,7 @@ git push -u origin main
 
 ## 质量检查
 
-先构建并启动本地服务（例如 `pnpm preview`，默认端口 4321；本项目的截图 / QA 脚本默认访问 `http://127.0.0.1:4321`）。
+先构建并启动本地服务（例如 `pnpm preview`，默认地址为 `http://127.0.0.1:4321/personal-website/`；本项目的截图 / QA 脚本默认也访问这个地址）。
 
 ```bash
 # 行为检查：页面、内部链接、图片、肖像位置、PDF、筛选、复制邮箱、
@@ -165,13 +174,17 @@ pnpm qa
 
 # 桌面 / 移动端、浅色 / 深色截图，输出到 .preview/（该目录不入库）
 pnpm previews
+
+# 也可以直接检查线上站点
+PREVIEW_URL=https://kehaichen.github.io/personal-website pnpm qa
 ```
 
-可用 `PREVIEW_URL` 指定其他本地地址；Chrome 不在默认路径时设置 `CHROME_PATH`。
+可用 `PREVIEW_URL` 指定其他本地或线上地址（需包含 `/personal-website` 前缀）；Chrome 不在默认路径时设置 `CHROME_PATH`。
 
 - 当前构建会生成 15 个静态路由（中英文首页、研究、2 个项目、笔记列表、开篇笔记、CV，加 404）。
 - 当前 `pnpm qa` 的 **33 项检查全部通过**；中英文 CV PDF 均为 1 页；`prefers-color-scheme: dark` 会切换到深色主题与深色主视觉。
 - 桌面（1440px）与移动端（390px）截图均无横向溢出；个人肖像只在 `/cv/` 与 `/en/cv/` 出现。
+- 在线部署路径为 `/personal-website/`；站内路径、图片、主视觉、CV PDF、favicon 均带此前缀。根路径 `/` 不是本站页面。
 - 字体：Newsreader、Inter、Noto Serif SC、Noto Sans SC、IBM Plex Mono，均通过 `@fontsource` 自托管。
 - 中文/英文页面共用同一套内容模型；笔记英文版缺失时按上述回退规则处理。
 

@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@11.28.5",
   "description": "可海辰 · 研究笔记 / Haichen Ke · Research Notebook",
   "scripts": {
     "dev": "astro dev",

@@ -35,7 +35,7 @@ export const RESEARCH: Record<Lang, ResearchCopy> = {
         body: '在 DNA 复制和细胞分裂之后，沉默状态如何被记住？',
       },
     ],
-    meta: '2027.9 直博 · 北京协和医学院基础医学研究所 · 未来导师 马润泽老师',
+    meta: '2027.9 直博 · 北京协和医学院基础医学研究所 · 导师 马润泽老师',
     link: '走进研究',
   },
   en: {
@@ -57,7 +57,7 @@ export const RESEARCH: Record<Lang, ResearchCopy> = {
         body: 'How is the silent state remembered through DNA replication and cell division?',
       },
     ],
-    meta: 'Starting Sep 2027 · IBMS, CAMS & PUMC · Future advisor: Runze Ma',
+    meta: 'Starting Sep 2027 · IBMS, CAMS & PUMC · Advisor: Runze Ma',
     link: 'Explore research',
   },
 };

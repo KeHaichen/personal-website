@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-labelledby="cb-title cb-desc">
+<title id="cb-title">PNP-SAVED purification and activity workflow</title>
+<desc id="cb-desc">A five-step workflow from plasmid design and protein expression through purification, tag cleavage, and activity assays for the CBASS effector PNP-SAVED.</desc>
+<defs>
+<pattern id="dots3" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#0F6B62" opacity="0.12"/></pattern>
+</defs>
+<rect width="900" height="560" fill="url(#dots3)"/>
+<text x="38" y="44" fill="#0F6B62" font-family="IBM Plex Mono, Consolas, monospace" font-size="11" letter-spacing="2.2">FIG. 2 / CBASS EFFECTOR</text>
+<text x="862" y="44" fill="#6B6B6B" font-family="IBM Plex Mono, Consolas, monospace" font-size="10" letter-spacing="1.5" text-anchor="end">SCHEMATIC · NOT TO SCALE</text>
+<text x="52" y="112" fill="#0F6B62" font-family="Newsreader, Georgia, serif" font-size="46" font-weight="600">PNP-SAVED</text>
+<text x="54" y="144" fill="#6B6B6B" font-family="IBM Plex Mono, Consolas, monospace" font-size="11.5" letter-spacing="1.3">CBASS ANTIPHAGE EFFECTOR · FROM CONSTRUCT TO ACTIVITY</text>
+<path d="M 54 166 H 846" stroke="#0F6B62" stroke-opacity="0.25" stroke-width="1"/>
+<text x="848" y="116" fill="#C56A3D" font-family="Noto Serif SC, Songti SC, SimSun, serif" font-size="16" text-anchor="end">从构建到活性检测</text>
+<path d="M 170 300 H 208" stroke="#0F6B62" stroke-width="1.4" opacity="0.55"/>
+<path d="M 202 294 L 214 300 L 202 306" fill="none" stroke="#0F6B62" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+<path d="M 346 300 H 384" stroke="#0F6B62" stroke-width="1.4" opacity="0.55"/>
+<path d="M 378 294 L 390 300 L 378 306" fill="none" stroke="#0F6B62" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+<path d="M 522 300 H 560" stroke="#0F6B62" stroke-width="1.4" opacity="0.55"/>
+<path d="M 554 294 L 566 300 L 554 306" fill="none" stroke="#0F6B62" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+<path d="M 698 300 H 736" stroke="#0F6B62" stroke-width="1.4" opacity="0.55"/>
+<path d="M 730 294 L 742 300 L 730 306" fill="none" stroke="#0F6B62" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+<circle cx="104" cy="300" r="58" fill="#FFFFFF" stroke="#0F6B62" stroke-opacity="0.55" stroke-width="1.5"/>
+<text x="104" y="228" fill="#C56A3D" font-family="IBM Plex Mono, Consolas, monospace" font-size="12" letter-spacing="1.6" text-anchor="middle">01</text>
+<text x="104" y="392" fill="#0F6B62" font-family="IBM Plex Mono, Consolas, monospace" font-size="12" letter-spacing="1.5" text-anchor="middle">PLASMID</text>
+<text x="104" y="416" fill="#6B6B6B" font-family="Noto Serif SC, Songti SC, SimSun, serif" font-size="16" text-anchor="middle">质粒设计</text>
+<circle cx="280" cy="300" r="58" fill="#FFFFFF" stroke="#0F6B62" stroke-opacity="0.55" stroke-width="1.5"/>
+<text x="280" y="228" fill="#C56A3D" font-family="IBM Plex Mono, Consolas, monospace" font-size="12" letter-spacing="1.6" text-anchor="middle">02</text>
+<text x="280" y="392" fill="#0F6B62" font-family="IBM Plex Mono, Consolas, monospace" font-size="12" letter-spacing="1.5" text-anchor="middle">EXPRESSION</text>
+<text x="280" y="416" fill="#6B6B6B" font-family="Noto Serif SC, Songti SC, SimSun, serif" font-size="16" text-anchor="middle">蛋白表达</text>
+<circle cx="456" cy="300" r="58" fill="#FFFFFF" stroke="#0F6B62" stroke-opacity="0.55" stroke-width="1.5"/>
+<text x="456" y="228" fill="#C56A3D" font-family="IBM Plex Mono, Consolas, monospace" font-size="12" letter-spacing="1.6" text-anchor="middle">03</text>
+<text x="456" y="392" fill="#0F6B62" font-family="IBM Plex Mono, Consolas, monospace" font-size="12" letter-spacing="1.5" text-anchor="middle">PURIFICATION</text>
+<text x="456" y="416" fill="#6B6B6B" font-family="Noto Serif SC, Songti SC, SimSun, serif" font-size="16" text-anchor="middle">纯化</text>
+<circle cx="632" cy="300" r="58" fill="#FFFFFF" stroke="#0F6B62" stroke-opacity="0.55" stroke-width="1.5"/>
+<text x="632" y="228" fill="#C56A3D" font-family="IBM Plex Mono, Consolas, monospace" font-size="12" letter-spacing="1.6" text-anchor="middle">04</text>
+<text x="632" y="392" fill="#0F6B62" font-family="IBM Plex Mono, Consolas, monospace" font-size="12" letter-spacing="1.5" text-anchor="middle">TAG CLEAVAGE</text>
+<text x="632" y="416" fill="#6B6B6B" font-family="Noto Serif SC, Songti SC, SimSun, serif" font-size="16" text-anchor="middle">Tag 酶切</text>
+<circle cx="808" cy="300" r="58" fill="#FFFFFF" stroke="#0F6B62" stroke-opacity="0.55" stroke-width="1.5"/>
+<text x="808" y="228" fill="#C56A3D" font-family="IBM Plex Mono, Consolas, monospace" font-size="12" letter-spacing="1.6" text-anchor="middle">05</text>
+<text x="808" y="392" fill="#0F6B62" font-family="IBM Plex Mono, Consolas, monospace" font-size="12" letter-spacing="1.5" text-anchor="middle">ACTIVITY</text>
+<text x="808" y="416" fill="#6B6B6B" font-family="Noto Serif SC, Songti SC, SimSun, serif" font-size="16" text-anchor="middle">活性检测</text>
+<circle cx="104" cy="300" r="27" fill="none" stroke="#0F6B62" stroke-width="2"/>
+<path d="M 84 286 C 96 274, 116 278, 118 294 C 120 312, 104 322, 94 316" fill="none" stroke="#0F6B62" stroke-width="1.6" opacity="0.6"/>
+<path d="M 104 273 A 27 27 0 0 1 126 289" fill="none" stroke="#C56A3D" stroke-width="3" stroke-linecap="round"/>
+<path d="M 86 310 A 27 27 0 0 0 108 328" fill="none" stroke="#DDEBE8" stroke-width="3" stroke-linecap="round"/>
+<text x="104" y="254" fill="#6B6B6B" font-family="IBM Plex Mono, Consolas, monospace" font-size="9" letter-spacing="1" text-anchor="middle">His / SUMO</text>
+<rect x="252" y="282" width="56" height="36" rx="18" fill="#DDEBE8" stroke="#0F6B62" stroke-width="1.8"/>
+<path d="M 264 294 C 272 286, 286 288, 290 296 C 294 304, 284 312, 274 308" fill="none" stroke="#0F6B62" stroke-width="1.4" opacity="0.7"/>
+<circle cx="296" cy="304" r="3" fill="#C56A3D"/>
+<circle cx="276" cy="302" r="2.2" fill="#0F6B62" opacity="0.55"/>
+<circle cx="266" cy="302" r="2.2" fill="#0F6B62" opacity="0.55"/>
+<path d="M 258 276 l 6 -8 M 272 274 l 2 -9 M 286 274 l 4 -8" stroke="#0F6B62" stroke-width="1.2" opacity="0.5"/>
+<rect x="444" y="270" width="24" height="58" rx="12" fill="#F7F5F1" stroke="#0F6B62" stroke-width="1.8"/>
+<path d="M 450 286 H 462 M 450 294 H 462 M 450 302 H 462" stroke="#0F6B62" stroke-width="1" opacity="0.45"/>
+<circle cx="452" cy="286" r="3.3" fill="#C56A3D" opacity="0.85"/>
+<circle cx="458" cy="293" r="3.3" fill="#C56A3D" opacity="0.85"/>
+<circle cx="452" cy="300" r="3.3" fill="#C56A3D" opacity="0.85"/>
+<circle cx="459" cy="304" r="3.3" fill="#C56A3D" opacity="0.85"/>
+<path d="M 456 330 C 456 338, 452 342, 452 348" fill="none" stroke="#0F6B62" stroke-width="1.4" opacity="0.65"/>
+<path d="M 448 346 C 450 354, 456 354, 458 346 Z" fill="#DDEBE8" stroke="#0F6B62" stroke-width="1.2"/>
+<circle cx="620" cy="290" r="9" fill="#DDEBE8" stroke="#0F6B62" stroke-width="1.6"/>
+<circle cx="638" cy="290" r="9" fill="#DDEBE8" stroke="#0F6B62" stroke-width="1.6"/>
+<circle cx="656" cy="290" r="9" fill="#C56A3D" stroke="#C56A3D" stroke-width="1.6"/>
+<path d="M 629 290 H 629" stroke="#0F6B62" stroke-width="1.6"/>
+<path d="M 647 290 H 647" stroke="#0F6B62" stroke-width="1.6"/>
+<path d="M 629 286 L 647 286" stroke="#0F6B62" stroke-width="1.2" opacity="0.6"/>
+<path d="M 629 294 L 647 294" stroke="#0F6B62" stroke-width="1.2" opacity="0.6"/>
+<path d="M 646 272 L 632 258 M 650 272 L 664 258" stroke="#0F6B62" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 646 272 L 650 276 M 650 272 L 646 276" stroke="#0F6B62" stroke-width="1.1" opacity="0.7"/>
+<text x="638" y="330" fill="#6B6B6B" font-family="IBM Plex Mono, Consolas, monospace" font-size="9" letter-spacing="1" text-anchor="middle">tag cut</text>
+<path d="M 780 330 V 274 H 838" fill="none" stroke="#0F6B62" stroke-width="1.4" opacity="0.7"/>
+<path d="M 786 318 C 800 316, 806 302, 818 296 C 826 292, 832 284, 838 280" fill="none" stroke="#C56A3D" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="802" cy="310" r="2.6" fill="#C56A3D"/>
+<circle cx="818" cy="297" r="2.6" fill="#C56A3D"/>
+<circle cx="833" cy="282" r="2.6" fill="#C56A3D"/>
+<path d="M 788 285 H 806" stroke="#0F6B62" stroke-width="1" opacity="0.4" stroke-dasharray="2 3"/>
+<path d="M 54 500 H 846" stroke="#0F6B62" stroke-opacity="0.25" stroke-width="1"/>
+<text x="54" y="530" fill="#6B6B6B" font-family="IBM Plex Mono, Consolas, monospace" font-size="10" letter-spacing="1.4">CBASS · CYCLIC OLIGONUCLEOTIDE-BASED ANTIPHAGE SIGNALING SYSTEM</text>
+<text x="846" y="530" fill="#C56A3D" font-family="Noto Serif SC, Songti SC, SimSun, serif" font-size="15" text-anchor="end">蛋白纯化 · 活性检测</text>
+</svg>
